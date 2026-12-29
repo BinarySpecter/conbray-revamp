@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { Hero } from "@/components/home/hero";
 import { ProofBand } from "@/components/home/proof-band";
 import { WorkSection } from "@/components/home/work-section";
+import { TestimonialBand } from "@/components/home/testimonial-band";
 import { Services } from "@/components/home/services";
 import { Verticals } from "@/components/home/verticals";
 import { WhySection } from "@/components/home/why-section";
@@ -56,6 +57,7 @@ export default function HomePage() {
         <Hero />
         <ProofBand />
         <WorkSection />
+        <TestimonialBand />
         <Services />
         <Verticals />
         <WhySection />

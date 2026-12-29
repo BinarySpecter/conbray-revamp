@@ -15,7 +15,7 @@ export function ProcessSection() {
   const progress = useSpring(scrollYProgress, { stiffness: 130, damping: 26, mass: 0.4 });
 
   return (
-    <section id="process" aria-labelledby="process-heading" className="section-pad scroll-mt-20 bg-paper">
+    <section id="process" aria-labelledby="process-heading" className="section-pad scroll-mt-4 bg-paper">
       <div className="container-x">
         <Reveal className="max-w-[52rem]">
           <h2 id="process-heading" className="section-title">

@@ -43,10 +43,11 @@ export default function PrivacyPolicyPage() {
                 If you email or call us directly, we receive whatever information you choose to
                 share. We do not use cookies, tracking pixels, or third-party analytics on this
                 site at this time. If that changes in future, this policy will be updated to
-                reflect it. If you choose to play the client testimonial on a case study page, it
-                loads an embedded Google Drive player, which may set third-party cookies under
-                Google&apos;s own policies. Reels shown on this site are static preview images that
-                link out to Instagram; Instagram&apos;s policies apply once you open a link.
+                reflect it. The client testimonial and creator reel videos shown on this site are
+                hosted by us and play directly in your browser; we do not embed third-party video
+                players on page load. When you choose to open a creator&apos;s reel on Instagram,
+                you leave this site and Instagram&apos;s own privacy policy and cookie practices
+                apply.
               </p>
             </>
           ),

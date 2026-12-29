@@ -34,3 +34,6 @@ next-env.d.ts
 /research/screenshots
 /research/original/assets
 .env*
+
+# raw downloaded video masters (web-optimised copies live in /public/videos)
+/research/videos

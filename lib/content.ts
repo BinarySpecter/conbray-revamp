@@ -9,10 +9,12 @@ export const SITE = {
   phoneHref: "tel:+917428064683",
   creatorFormUrl:
     "https://docs.google.com/forms/d/e/1FAIpQLSfq8HsYBpY2YUfk9p4xqU7b6ypQ9HCW9Mvg6YhTkLIdfWzJKw/viewform?usp=header",
-  testimonialVideoUrl:
-    "https://drive.google.com/file/d/1PHeZCULVDzrQVajLHFxU_BvNYBbBj3LX/view",
-  testimonialEmbedUrl:
-    "https://drive.google.com/file/d/1PHeZCULVDzrQVajLHFxU_BvNYBbBj3LX/preview",
+} as const;
+
+export const TESTIMONIAL = {
+  video: "/videos/hyugalife-testimonial.mp4",
+  poster: "/images/testimonials/hyugalife-testimonial-poster.jpg",
+  duration: "0:55",
 } as const;
 
 export type NavLink = { label: string; href: string };
@@ -80,10 +82,10 @@ export const CASES: CaseStudy[] = [
       "From first shortlist to a 100+ creator roster, we built and ran HyugaLife's creator program end to end.",
     accent: "#F47B20",
     accentName: "signal",
-    image: "/images/reels/vashu-hyugalife.jpg",
+    image: "/images/reels/hardik-hyugalife.jpg",
     imageAlt:
-      "Creator Vashu Jain in a gym, featured in a HyugaLife campaign reel.",
-    imagePosition: "50% 30%",
+      "Creator Hardik Arora speaking to camera at home, still from a HyugaLife Instagram reel.",
+    imagePosition: "50% 25%",
     metrics: [
       { value: "100+", label: "Creators managed" },
       { value: "6 mo", label: "Ongoing partnership" },
@@ -121,7 +123,7 @@ export const CASES: CaseStudy[] = [
     accent: "#0F7A5A",
     accentName: "green",
     image: "/images/site/wellness-1.jpg",
-    imageAlt: "A creator enjoying a cup of tea in a floral saree.",
+    imageAlt: "Woman in a floral saree holding a mug in a studio portrait.",
     imagePosition: "50% 35%",
     metrics: [
       { value: "GLP-1", label: "Weight-loss category" },
@@ -157,9 +159,9 @@ export const CASES: CaseStudy[] = [
       "An ongoing, long-term partnership helping Flipkart build its live-commerce program. We are still hands-on today.",
     accent: "#2452D9",
     accentName: "blue",
-    image: "/images/site/collab-1.jpg",
-    imageAlt: "A creator photographing a friend on a phone at golden hour.",
-    imagePosition: "50% 30%",
+    image: "/images/site/collab-2.jpg",
+    imageAlt: "A phone mounted on a tripod recording a video.",
+    imagePosition: "50% 50%",
     metrics: [
       { value: "Live", label: "Commerce program" },
       { value: "Ongoing", label: "Still hands-on today" },
@@ -194,8 +196,8 @@ export const CASES: CaseStudy[] = [
       "Outreach and execution across 15+ fitness micro-creators, delivered as part of a MuscleBlaze campaign via a partner agency.",
     accent: "#F2B800",
     accentName: "yellow",
-    image: "/images/site/fitness-2.jpg",
-    imageAlt: "A fitness creator mid-session with a barbell in a gym.",
+    image: "/images/site/muscleblaze-fitness.jpg",
+    imageAlt: "Athlete training with a cable machine in a gym.",
     imagePosition: "50% 35%",
     metrics: [
       { value: "15+", label: "Micro-creators" },
@@ -324,9 +326,9 @@ export const VERTICALS: Vertical[] = [
     name: "Fitness & Nutrition",
     shortName: "Fitness",
     line: "Trainers, athletes and nutrition creators whose audiences act on a recommendation.",
-    image: "/images/site/fitness-1.jpg",
-    alt: "Fitness creator in workout gear training in a dimly lit gym.",
-    position: "50% 35%",
+    image: "/images/site/vertical-fitness.jpg",
+    alt: "Athlete doing a preacher curl on a red bench in a gym.",
+    position: "50% 25%",
   },
   {
     slug: "beauty",
@@ -334,7 +336,7 @@ export const VERTICALS: Vertical[] = [
     shortName: "Beauty",
     line: "From skincare routines to full glam, creators with real credibility in the category.",
     image: "/images/site/beauty-1.jpg",
-    alt: "Beauty creator holding makeup brushes.",
+    alt: "Beauty creator smiling while holding a lip liner, compact mirror on her lap.",
     position: "50% 25%",
   },
   {
@@ -342,9 +344,9 @@ export const VERTICALS: Vertical[] = [
     name: "Lifestyle",
     shortName: "Lifestyle",
     line: "Everyday-life creators whose feed doubles as a product discovery channel.",
-    image: "/images/site/lifestyle-1.jpg",
-    alt: "Lifestyle creator relaxing with a cup of coffee.",
-    position: "50% 30%",
+    image: "/images/site/vertical-lifestyle.jpg",
+    alt: "Stylish man in a turban, sunglasses and navy floral blazer against a yellow Jaipur wall.",
+    position: "50% 45%",
   },
   {
     slug: "d2c",
@@ -352,7 +354,7 @@ export const VERTICALS: Vertical[] = [
     shortName: "D2C",
     line: "Creators experienced at turning a single product drop into a launch moment.",
     image: "/images/site/d2c-1.jpg",
-    alt: "Creator in a pink saree carrying shopping bags at a market.",
+    alt: "Shopper in a magenta salwar kameez carrying a white bag through a sunlit market.",
     position: "50% 30%",
   },
   {
@@ -361,7 +363,7 @@ export const VERTICALS: Vertical[] = [
     shortName: "Finance",
     line: "Finance and fintech explainers who make a product feature sound like useful advice.",
     image: "/images/site/finance-1.jpg",
-    alt: "Finance creator in a white blazer, arms crossed.",
+    alt: "Finance professional in a cream tweed blazer, arms crossed.",
     position: "50% 25%",
   },
   {
@@ -369,9 +371,9 @@ export const VERTICALS: Vertical[] = [
     name: "Consumer Tech",
     shortName: "Consumer Tech",
     line: "Reviewers and unboxers whose opinion audiences wait for before they buy.",
-    image: "/images/site/collab-2.jpg",
-    alt: "A phone mounted on a tripod, filming a video.",
-    position: "50% 50%",
+    image: "/images/site/vertical-tech.jpg",
+    alt: "Smiling tech creator holding a camera against a terracotta backdrop.",
+    position: "50% 10%",
   },
 ];
 
@@ -403,6 +405,7 @@ export type Reel = {
   title: string;
   caption: string;
   image: string;
+  video: string;
   url: string;
   alt: string;
   brand: string;
@@ -410,19 +413,21 @@ export type Reel = {
 
 export const REELS: Reel[] = [
   {
-    handle: "@vashu_jain_",
-    title: "Vashu Jain × HyugaLife",
-    caption: "App that brings health to life. A HyugaLife app reel from the gym floor.",
-    image: "/images/reels/vashu-hyugalife.jpg",
-    url: "https://www.instagram.com/reel/Dbvvk-XCyKx/",
-    alt: "Fitness creator vashu_jain_ on the gym floor, still from a HyugaLife Instagram reel.",
-    brand: "HyugaLife",
+    handle: "@rachna.bijlani",
+    title: "Rachana Bijlani × MuscleBlaze",
+    caption: "Protein oats for a schedule that never sits still.",
+    image: "/images/reels/rachana-muscleblaze.jpg",
+    video: "/videos/reels/rachana-muscleblaze.mp4",
+    url: "https://www.instagram.com/reel/Daw4UEapNFK/",
+    alt: "Creator rachna.bijlani holding a MuscleBlaze protein oats cup, still from an Instagram reel.",
+    brand: "MuscleBlaze",
   },
   {
     handle: "@hardik.aroraa",
     title: "Hardik Arora × HyugaLife",
     caption: "For every gym bro: 10% off HyugaLife with code HARDIK10.",
     image: "/images/reels/hardik-hyugalife.jpg",
+    video: "/videos/reels/hardik-hyugalife.mp4",
     url: "https://www.instagram.com/reel/Dd32RKdyREJ/",
     alt: "Creator hardik.aroraa speaking to camera at home, still from a HyugaLife Instagram reel.",
     brand: "HyugaLife",
@@ -432,24 +437,27 @@ export const REELS: Reel[] = [
     title: "Dr. Abhinav Garg × GLP-1",
     caption: "Top GLP-1 questions on Reddit, answered by Dr. Abhinav Garg.",
     image: "/images/reels/dr-abhinav-glp1.jpg",
+    video: "/videos/reels/dr-abhinav-glp1.mp4",
     url: "https://www.instagram.com/reel/DZKCQaqJqJb/",
     alt: "Dr. Abhinav Garg in a white coat explaining GLP-1 questions, still from an Instagram reel.",
     brand: "Health explainer",
   },
   {
-    handle: "@rachna.bijlani",
-    title: "Rachana Bijlani × MuscleBlaze",
-    caption: "Protein oats for a schedule that never sits still.",
-    image: "/images/reels/rachana-muscleblaze.jpg",
-    url: "https://www.instagram.com/reel/Daw4UEapNFK/",
-    alt: "Creator rachna.bijlani holding a MuscleBlaze protein oats cup, still from an Instagram reel.",
-    brand: "MuscleBlaze",
+    handle: "@vashu_jain_",
+    title: "Vashu Jain × HyugaLife",
+    caption: "App that brings health to life. A HyugaLife app reel from the gym floor.",
+    image: "/images/reels/vashu-hyugalife.jpg",
+    video: "/videos/reels/vashu-hyugalife.mp4",
+    url: "https://www.instagram.com/reel/Dbvvk-XCyKx/",
+    alt: "Fitness creator vashu_jain_ on the gym floor, still from a HyugaLife Instagram reel.",
+    brand: "HyugaLife",
   },
   {
     handle: "@luckyflexx",
     title: "Lucky Flexx × HK Vitals",
     caption: "Recovery is the routine: magnesium glycinate.",
     image: "/images/reels/luckyflexx-recovery.jpg",
+    video: "/videos/reels/luckyflexx-recovery.mp4",
     url: "https://www.instagram.com/reel/DUVphIrDFtP/",
     alt: "Creator luckyflexx holding a supplement capsule, still from an HK Vitals Instagram reel.",
     brand: "HK Vitals",

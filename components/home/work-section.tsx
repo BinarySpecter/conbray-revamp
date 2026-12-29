@@ -29,7 +29,7 @@ function CaseArrow({ tone = "ink" }: { tone?: "ink" | "paper" | "yellow" }) {
 
 export function WorkSection() {
   return (
-    <section id="work" aria-labelledby="work-heading" className="section-pad scroll-mt-20 bg-paper">
+    <section id="work" aria-labelledby="work-heading" className="section-pad scroll-mt-4 bg-paper">
       <div className="container-x">
         <Reveal className="max-w-[62rem]">
           <h2 id="work-heading" className="section-title">
@@ -166,7 +166,7 @@ export function WorkSection() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent sm:bg-gradient-to-r sm:from-transparent sm:to-ink/25" />
                     <span className="absolute left-4 top-4 rounded-full bg-paper/95 px-3 py-1.5 font-mono text-[0.58rem] uppercase tracking-[0.12em] text-ink">
-                      GLP-1 campaign
+                      Wellness
                     </span>
                   </div>
 

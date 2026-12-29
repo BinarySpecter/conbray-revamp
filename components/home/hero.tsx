@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowDown, ArrowUpRight, CursorClick } from "@phosphor-icons/react";
 import { HERO_MATCHES } from "@/lib/content";
+import { HashLink } from "@/components/hash-link";
 
 const BRAND_LOGOS: Record<string, string> = {
   MuscleBlaze: "/images/clients/muscleblaze.png",
@@ -110,14 +110,14 @@ export function Hero() {
                 zero agency layers.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7">
-                <Link href="/#contact" className="btn btn-primary">
+                <HashLink href="/#contact" className="btn btn-primary">
                   Start a campaign
                   <ArrowUpRight size={17} weight="bold" aria-hidden="true" />
-                </Link>
-                <Link href="/#work" className="btn btn-outline">
+                </HashLink>
+                <HashLink href="/#work" className="btn btn-outline">
                   See the work
                   <ArrowDown size={16} weight="bold" aria-hidden="true" />
-                </Link>
+                </HashLink>
               </div>
             </div>
             <p className="label-sm mt-8 hidden items-center gap-2.5 text-ink/65 lg:flex">

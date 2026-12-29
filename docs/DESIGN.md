@@ -18,7 +18,7 @@ The 2025 site had good raw material and honest copy, but it read like a template
 | Anton headlines everywhere + cream/orange highlight bars | Read as "2024 Canva poster" rather than a contemporary studio | Bricolage Grotesque as an expressive display/body-adjacent voice; Manrope for reading; DM Mono for indices and labels |
 | Hero had no creator or campaign imagery above the fold | An influencer agency with no proof of creators in the first viewport | A real creator × brand match deck built from actual Conbray campaign reels |
 | Four identical zig-zag case blocks with logo endcaps | Work blurred together; stats weren't given room to land | Four distinct case treatments: an orange 100+ dossier, a photo/ink split, a cobalt editorial block, and a full-width fitness strip |
-| Five Instagram iframes loading on page load | Slow, visually noisy, inconsistent | Static real reel stills in a swipeable rail that open on Instagram; Google Drive testimonial loads only when clicked |
+| Five Instagram iframes loading on page load | Slow, visually noisy, links to individual reels were hard to discover | Self-hosted, compressed MP4s: five real reels play inline with separate **Play** and **Watch on Instagram** actions per card; the HyugaLife testimonial plays in a native portrait `<video>` player |
 | "Coming soon" placeholder, generic 3-column "Why us" cards | Reduced credibility and looked unfinished | Removed "coming soon"; "Why Conbray" became a single orange typographic spread with three operating principles |
 | Contact form posted to a PHP script with no real error/success states | Opaque, untrustworthy | Validated two-step brief builder that opens a pre-filled email draft (and offers copy / edit / direct rails) |
 
@@ -132,9 +132,10 @@ The original raster logo placed a charcoal `CONBRAY` over orange blocks at the h
 
 ### 4.5 Photography
 
-- **Real creator stills** from Conbray's five Instagram reels were captured, cropped, and stored locally (`public/images/reels/`). They are used in the hero match deck and the "Straight from the feed" rail.
-- **Editorial India-forward stock** from Pexels (free commercial licence; attribution appreciated) fills the verticals, services, creator CTA, and illustrative case visuals. See `research/assets-manifest.md` for every photographer and source URL.
-- Illustrative stock photos are never captioned or implied to be Conbray campaign outputs, clients, or creators. Real credit lines only appear on actual reel cards.
+- **Real creator videos** from Conbray's five Instagram reels were downloaded, transcribed as poster stills, and transcoded into web-ready 720×1280 MP4s (`public/videos/reels/`). Still frames are used in the hero match deck; the full videos play inline in the "Straight from the feed" rail.
+- **HyugaLife client testimonial:** the original 189 MB, 4K/60 portrait Google Drive master was downloaded and compressed to a 5.1 MB, 720×1280 H.264 MP4 (`public/videos/hyugalife-testimonial.mp4`). It plays through a native player on the homepage (between Work and Services) and on the HyugaLife case page. No Google Drive iframe is used.
+- **Editorial India-forward stock** from Pexels (free commercial licence; attribution appreciated) fills the verticals, services, creator CTA, and illustrative case visuals. See `research/assets-manifest.md` and `research/gender-balance-manifest.md` for every photographer and source URL.
+- **Representation:** after a whole-site audit (`research/representation-audit.md`), the six verticals were rebalanced to **3 men / 3 women**: male fitness, female beauty, male lifestyle, female D2C, female finance, male consumer tech. Services were also rebalanced to two women, one man, and a mixed-gender creator crew. Stock-model photography is disclosed in the footer; illustrative stock is never presented as a named Conbray creator or a client campaign output, and real credit lines only appear on actual reel cards.
 
 ---
 
@@ -147,19 +148,24 @@ Each section uses a different layout family so scrolling feels like turning page
 | 1 | **Hero** | Stop the scroll; state the promise; make the concept interactive | Typographic poster + layered match deck | Click disc cycles 4 real creator × brand pairings; spark burst; live ticket; 2-line desktop headline / 4-line mobile stack |
 | 2 | **Proof band** | Back the promise with numbers and recognizable brands | 4-cell ruled stat bar + 4 logo tiles + typographic "Also in the mix" row | Count-up on 50+, 6, 100+ and 0 layers (SSR shows final values) |
 | 3 | **Work** | Show range across four real partnerships | 4 distinct case files: orange split dossier → ink/photo + cobalt block → full-width fitness strip | Each links to a full case-study page |
-| 4 | **Services** | Explain the offer and the no-hand-offs model | Sticky portrait visual + interactive ledger | Selecting a row swaps the visual and animated panel; mobile shows an inline image |
-| 5 | **Verticals** | Prove depth in six categories | Dark bento photo grid (6 cells: 6×2, 3×2, 3×1, 3×1, 4×1, 8×1) | Index chips, full-bleed crops, gradient scrims |
-| 6 | **Why Conbray** | Change the emotional temperature and state operating principles | Full-bleed signal orange spread + 3 staggered editorial columns | One black marquee band with six operating phrases |
-| 7 | **Process** | Reduce perceived risk | Ruled 4-step timeline with huge outlined numerals | Orange thread fills horizontally (desktop) / vertically (mobile) with scroll |
-| 8 | **On camera** | Provide social proof in the wild | Dark horizontal film-strip rail of 5 real reel stills | Native scroll-snap, prev/next buttons, real captions and handles, opens Instagram |
-| 9 | **Creators** | Convert creator audience | Blueprint cobalt split: manifesto + checklist, tilted ring-light portrait | Gold offset frame + "No follower obsession" sticker; external Google Form |
-| 10 | **Contact** | Convert brand audience | Big headline + direct contact rail + tactile brief sheet | Full validation, focus management, two-step mailto handoff, copy/edit/direct fallbacks |
-| — | **Footer** | Close with confidence | Client-style link block + giant cropped watermark | Oversized CONBRAY typographic bleed, "Back to top", brand-ownership line |
+| 4 | **Client testimonial** | Provide human proof from a real client; let visitors hear HyugaLife in their own words | Dark full-bleed cinema band: huge headline + key points on the left, tall portrait film on the right | Self-hosted 0:55 HyugaLife film with native **Play client testimonial** facade, sound, controls and fallback file link; "In this video" paraphrased highlights; gold offset frame |
+| 5 | **Services** | Explain the offer and the no-handoffs model | Sticky portrait visual + interactive ledger | Selecting a row swaps the visual and animated panel; mobile shows an inline image; imagery balanced across genders and a mixed creator crew |
+| 6 | **Verticals** | Prove depth in six categories | Dark bento photo grid (6 cells: 6×2, 3×2, 3×1, 3×1, 4×1, 8×1) | Index chips, full-bleed crops, gradient scrims; 3 men / 3 women across the six categories |
+| 7 | **Why Conbray** | Change the emotional temperature and state operating principles | Full-bleed signal orange spread + 3 staggered editorial columns | One black marquee band with six operating phrases |
+| 8 | **Process** | Reduce perceived risk | Ruled 4-step timeline with huge outlined numerals | Orange thread fills horizontally (desktop) / vertically (mobile) with scroll |
+| 9 | **On camera** | Provide social proof in the wild | Dark horizontal film-strip rail of 5 real creator videos | Inline native MP4 playback (only one reel at a time; previous pauses automatically), scroll-snap rail, prev/next buttons, separate **Play** button and per-reel **Watch on Instagram** link, `Open on Instagram` shortcut while playing |
+| 10 | **Creators** | Convert creator audience | Blueprint cobalt split: manifesto + checklist, tilted ring-light portrait | Gold offset frame + "No follower obsession" sticker; external Google Form |
+| 11 | **Contact** | Convert brand audience | Big headline + direct contact rail + tactile brief sheet | Full validation, focus management, two-step mailto handoff, copy/edit/direct fallbacks |
+| — | **Footer** | Close with confidence | Client-style link block + giant cropped watermark | Oversized CONBRAY typographic bleed, "Back to top", brand-ownership + stock-model disclaimer |
 
 ### Supporting routes
 
-- `/work/hyugalife`, `/work/mosaic-wellness`, `/work/flipkart`, `/work/muscleblaze` — statically generated case files with brand-coloured heroes, numbers band, brief/actions/proof, "Conbray on the work" house line, next-case CTA, and the HyugaLife testimonial player on the HyugaLife page.
-- `/privacy`, `/terms` — migrated legal pages with a sticky table of contents and readable measure. Privacy wording was updated to reflect the mailto brief builder, self-hosted fonts, click-to-load Drive embed, and static reel previews.
+- `/work/hyugalife`, `/work/mosaic-wellness`, `/work/flipkart`, `/work/muscleblaze` — statically generated case files with brand-coloured heroes, numbers band, brief/actions/proof, "Conbray on the work" house line, next-case CTA, and the full **Client testimonial** film band on the HyugaLife page.
+- `/privacy`, `/terms` — migrated legal pages with a sticky table of contents and readable measure. Privacy wording was updated to reflect the mailto brief builder, self-hosted fonts, self-hosted video playback, and outbound Instagram links.
+
+### Reliable in-page navigation
+
+Every `/#section` link (nav, hero CTAs, footer, case-page CTAs, mobile menu) goes through `components/hash-link.tsx`. Next's `<Link>` ignores a click when the destination hash is already in the URL (scroll to top, press Work again = nothing happens). `HashLink` scrolls to the target on every click, updates the hash without a reload, closes the mobile menu via the original `onClick`, and respects reduced motion. Section scroll offsets are set to 80–88 px so headings land cleanly below the sticky header.
 - Custom 404 — "Lost in the feed."
 
 ---
@@ -239,20 +245,22 @@ If Conbray later wants server-side delivery, wire the submit handler to a form e
 - `prefers-reduced-motion` supported for CSS + Motion.
 - Images served via `next/image` (AVIF/WebP, responsive `sizes`), LCP image prioritised, all below-fold images lazy.
 - No third-party scripts, no analytics/cookies, no fonts fetched from Google at runtime.
-- Reels are static images; the Drive testimonial iframe loads only on click.
+- All video is self-hosted H.264/AAC MP4 with `+faststart`. Testimonial uses `preload="metadata"` + poster; reels use `preload="none"` + poster, so no video bytes download until Play. No third-party iframe is loaded on page load. The testimonial includes a plain fallback file link and a paraphrased "In this video" summary for visitors who cannot or do not want to play audio.
 - Static generation for all routes; sitemap, robots, JSON-LD, Open Graph, Twitter card, canonical URLs.
 
 ### QA results (local production build, Lighthouse mobile defaults)
 
 | Page | Performance | Accessibility | Best Practices | SEO | LCP | CLS | TBT |
 |---|---|---|---|---|---|---|---|
-| `/` | 100 | 100 | 100 | 100 | 1.0 s | 0 | 60 ms |
-| `/work/mosaic-wellness` | 100 | 100 | 100 | 100 | 1.8 s | 0 | 30 ms |
+| `/` | 100 | 100 | 100 | 100 | 0.9 s | 0 | 40 ms |
+| `/work/hyugalife` | 100 | 100 | 100 | 100 | 0.9 s | 0 | 40 ms |
 
 - TypeScript `tsc --noEmit`: clean.
 - `next build`: all 11 routes generated statically; four case pages via `generateStaticParams`.
-- Manual interaction checks: hero CLICK cycles all four pairings and updates the live region; services ledger switches active panel + visual; reels rail buttons scroll and cards link correctly; contact form validates empty/invalid states, focuses the first invalid field, builds a complete mailto draft, copies the brief, returns to edit mode with values preserved, and centres/focuses the confirmation panel; mobile menu opens, locks scroll, closes on Escape and link click; testimonial facade swaps in the Drive iframe only after click.
-- Responsive checks: no horizontal overflow at 1440, 1024, 768 or 390 px on home and case pages.
+- Manual interaction checks: hero CLICK cycles all four pairings and updates the live region; services ledger switches active panel + visual; **hash links scroll on every click even when the hash is unchanged** (hero "See the work", header Work after scrolling back up, mobile menu closes + scrolls); **all five reel videos play inline** (one at a time, automatic pause of the previous reel) and each card's **Watch on Instagram** link opens its exact reel in a new tab; **the HyugaLife testimonial plays natively with sound** on the homepage and case page (paused=false, readyState=4, controls shown, duration 54.7 s); contact form validates empty/invalid states, focuses the first invalid field, builds a complete mailto draft, copies the brief, returns to edit mode with values preserved, and centres/focuses the confirmation panel; mobile menu opens, locks scroll, closes on Escape and link click.
+- Responsive checks: no horizontal overflow at 1440, 1024, 768 or 390 px on home and case pages; all visible images load (0 broken).
+- Video checks: all five reels played through to `readyState=4` in-browser; playing a new reel pauses the previous one; clicking the first card's "Watch on Instagram" opened `https://www.instagram.com/reel/Daw4UEapNFK/` in a new tab; the HyugaLife testimonial played on both homepage and case page (`paused=false`, 54.7 s duration).
+- Navigation checks: hero "See the work" and header "Work" both land at 88 px from the viewport top, including when `#work` is already in the URL; mobile menu closes and scrolls; Start a campaign reaches the contact section.
 
 ---
 
@@ -260,11 +268,11 @@ If Conbray later wants server-side delivery, wire the submit handler to a form e
 
 1. **Domain consolidation:** the live site is on `conbray.com`, while the email is still `connect@conbray-net.com` and the old canonical/sitemap pointed at `conbray-net.com` (currently a "Coming Soon" page). This build uses `NEXT_PUBLIC_SITE_URL` defaulting to `https://conbray.com` and preserves the working email. Decide the primary domain and 301 the other.
 2. **Form delivery:** confirm whether `connect@conbray-net.com` is the right inbox and whether to wire a server endpoint (Formspree/Resend/Vercel Function) instead of the mailto handoff.
-3. **Testimonial:** content research suggests the HyugaLife speaker may be Gaurav Ojha and the video references quick delivery across Tier 2 and Tier 3 cities. Speaker name, title, written quotes, captions and a compressed web-hosted version need client confirmation before adding. Current page keeps the original neutral framing and Google Drive source.
+3. **Testimonial:** the real HyugaLife film is now compressed and self-hosted, with a prominent native player on the homepage and HyugaLife case page, plus paraphrased "In this video" highlights (Tier 2/3 scouting, communication, fast turnaround, early-stage startup recommendation). Speaker identity (auto-transcript suggests Gaurav Ojha, HyugaLife) and any verbatim quote or timed captions still need client confirmation before being added. Current attribution remains "HyugaLife team".
 4. **Reel attribution & rights:** confirm all five Instagram collabs should remain public and whether the GLP-1 / HK Vitals posts belong on the homepage rail long-term. Confirm usage rights for each.
 5. **50+ brands claim:** only eleven brands are named on the page; keep or soften "50+" depending on how Conbray wants to substantiate it.
 6. **Creator Google Form:** its live title is "Being a Conbray creator is soo cool :)" with no description. Update the form fields/copy and share the new link if changed.
-7. **Case-study visuals:** illustrative Pexels photos are used for Mosaic, Flipkart, and MuscleBlaze cards until approved campaign stills are supplied. Swap in real campaign assets when available.
+7. **Case-study visuals:** approved real stills are used for HyugaLife. Mosaic still uses an illustrative stock portrait (now labelled "Wellness" and disclosed in the footer), Flipkart uses a neutral phone-on-tripod recording image, and MuscleBlaze uses an editorial gym photo. Swap in approved campaign stills when available.
 8. **Logo files for "Also in the mix" brands:** currently shown as typographic names, which is honest; official SVG logos can be added if permission is confirmed.
 
 ---
@@ -277,3 +285,6 @@ If Conbray later wants server-side delivery, wire the submit handler to a form e
 - [`research/ux-motion-blueprint.md`](../research/ux-motion-blueprint.md) — IA, motion, conversion, accessibility teardown.
 - [`research/interaction-lab.md`](../research/interaction-lab.md) — signature interaction specs and reduced-motion fallbacks.
 - [`research/assets-manifest.md`](../research/assets-manifest.md) — 18 Pexels photos, photographers, URLs, licence and reuse notes.
+- [`research/representation-audit.md`](../research/representation-audit.md) — whole-site gender/repetition audit and the rebalanced 3M/3F verticals mapping.
+- [`research/gender-balance-manifest.md`](../research/gender-balance-manifest.md) — 7 male/mixed creator photos sourced to fix the verticals imbalance.
+- Reference library: separate [`references`](https://github.com/BinarySpecter/references) repo — saved X threads, 16 reference notes, 14 screenshots and the full synthesis.

@@ -159,7 +159,7 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="section-pad scroll-mt-20 bg-paper">
+    <section id="contact" aria-labelledby="contact-heading" className="section-pad scroll-mt-4 bg-paper">
       <div className="container-x">
         <Reveal className="max-w-[70rem]">
           <h2 id="contact-heading" className="section-title">

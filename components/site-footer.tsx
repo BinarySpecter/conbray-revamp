@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { NAV_LINKS, SITE } from "@/lib/content";
 import { Wordmark } from "@/components/wordmark";
+import { HashLink } from "@/components/hash-link";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -41,21 +42,21 @@ export function SiteFooter() {
               <ul className="mt-4 space-y-2.5">
                 {NAV_LINKS.map((link) => (
                   <li key={link.href}>
-                    <Link
+                    <HashLink
                       href={link.href}
                       className="text-[0.95rem] font-medium text-paper/80 transition-colors hover:text-signal"
                     >
                       {link.label}
-                    </Link>
+                    </HashLink>
                   </li>
                 ))}
                 <li>
-                  <Link
+                  <HashLink
                     href="/#contact"
                     className="text-[0.95rem] font-medium text-paper/80 transition-colors hover:text-signal"
                   >
                     Contact
-                  </Link>
+                  </HashLink>
                 </li>
               </ul>
             </div>
@@ -96,13 +97,13 @@ export function SiteFooter() {
           </div>
 
           <div className="md:col-span-2 md:flex md:justify-end">
-            <Link
+            <HashLink
               href="/#contact"
               className="inline-flex h-fit items-center gap-2 rounded-full bg-signal px-5 py-3 text-[0.86rem] font-bold text-ink transition-colors hover:bg-paper active:translate-y-px"
             >
               Start a campaign
               <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
-            </Link>
+            </HashLink>
           </div>
         </div>
 
@@ -143,7 +144,9 @@ export function SiteFooter() {
 
         <p className="border-t border-paper/10 py-5 text-[0.72rem] leading-relaxed text-paper/65">
           Brand names belong to their respective owners and are used only to describe work
-          we&apos;ve done with them. No endorsement is implied.
+          we&apos;ve done with them. No endorsement is implied. Some photography is licensed
+          stock used for illustration; people shown are models, not Conbray clients, creators or
+          staff.
         </p>
       </div>
 

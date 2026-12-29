@@ -7,7 +7,8 @@ import { CASES, SITE, getCase } from "@/lib/content";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Reveal } from "@/components/reveal";
-import { TestimonialVideo } from "@/components/case/testimonial-video";
+import { HashLink } from "@/components/hash-link";
+import { TestimonialBand } from "@/components/home/testimonial-band";
 
 type CasePageProps = {
   params: Promise<{ slug: string }>;
@@ -109,9 +110,9 @@ export default async function CasePage({ params }: CasePageProps) {
                   </li>
                   <li aria-hidden="true">/</li>
                   <li>
-                    <Link href="/#work" className="underline-offset-4 hover:underline">
+                    <HashLink href="/#work" className="underline-offset-4 hover:underline">
                       Work
-                    </Link>
+                    </HashLink>
                   </li>
                   <li aria-hidden="true">/</li>
                   <li aria-current="page" className={onDark ? "text-paper" : "text-ink"}>
@@ -288,15 +289,7 @@ export default async function CasePage({ params }: CasePageProps) {
           </section>
 
           {/* HyugaLife client testimonial */}
-          {item.slug === "hyugalife" ? (
-            <section aria-label="HyugaLife client testimonial" className="bg-paper pb-[clamp(4.75rem,8.5vw,8.75rem)]">
-              <div className="container-x">
-                <div className="rounded-[28px] border border-ink/12 bg-paper-soft p-5 sm:p-8 lg:p-12">
-                  <TestimonialVideo />
-                </div>
-              </div>
-            </section>
-          ) : null}
+          {item.slug === "hyugalife" ? <TestimonialBand showCaseLink={false} /> : null}
 
           {/* Next step + CTA */}
           <section className="bg-paper pb-[clamp(4.75rem,8.5vw,8.75rem)]">
@@ -315,14 +308,14 @@ export default async function CasePage({ params }: CasePageProps) {
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-3">
-                      <Link href="/#contact" className="btn btn-signal">
+                      <HashLink href="/#contact" className="btn btn-signal">
                         Start a campaign
                         <ArrowUpRight size={17} weight="bold" aria-hidden="true" />
-                      </Link>
-                      <Link href="/#work" className="btn btn-outline-paper">
+                      </HashLink>
+                      <HashLink href="/#work" className="btn btn-outline-paper">
                         <ArrowLeft size={16} weight="bold" aria-hidden="true" />
                         All work
-                      </Link>
+                      </HashLink>
                     </div>
                   </div>
 

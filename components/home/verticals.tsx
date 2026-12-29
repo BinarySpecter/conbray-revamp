@@ -23,7 +23,7 @@ const TITLE_SIZES: Record<string, string> = {
 
 export function Verticals() {
   return (
-    <section id="verticals" aria-labelledby="verticals-heading" className="section-pad scroll-mt-20 bg-ink text-paper">
+    <section id="verticals" aria-labelledby="verticals-heading" className="section-pad scroll-mt-4 bg-ink text-paper">
       <div className="container-x">
         <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
           <Reveal className="max-w-[50rem]">

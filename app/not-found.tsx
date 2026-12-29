@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { HashLink } from "@/components/hash-link";
 
 export const metadata: Metadata = {
   title: { absolute: "Page not found | Conbray" },
@@ -27,10 +28,10 @@ export default function NotFound() {
               <ArrowLeft size={16} weight="bold" aria-hidden="true" />
               Back to home
             </Link>
-            <Link href="/#contact" className="btn btn-outline">
+            <HashLink href="/#contact" className="btn btn-outline">
               Start a campaign
               <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
-            </Link>
+            </HashLink>
           </div>
         </div>
       </main>

@@ -11,7 +11,7 @@ A ground-up revamp of [Conbray](https://conbray.com/), an India-based influencer
 
 > **Creators × Brands. We make it click.**
 
-The new site is built as an editorial **Campaign Desk**: a poster-grade typographic hero, real creator × brand match cards drawn from Conbray's own Instagram collabs, four distinct case files, an interactive services ledger, a six-cell verticals bento, a cobalt creator chapter, and a footer that ends on the brand rather than a sitemap.
+The new site is built as an editorial **Campaign Desk**: a poster-grade typographic hero, real creator × brand match cards drawn from Conbray's own Instagram collabs, four distinct case files, a playable HyugaLife client-testimonial film, an interactive services ledger, a gender-balanced six-cell verticals bento, five playable creator reels, a cobalt creator chapter, and a footer that ends on the brand rather than a sitemap.
 
 - Full design rationale and system: [`docs/DESIGN.md`](docs/DESIGN.md)
 - Research, content audit, copy deck and references: [`research/`](research)
@@ -28,16 +28,24 @@ The new site is built as an editorial **Campaign Desk**: a poster-grade typograp
 - **next/font** self-hosting Bricolage Grotesque, Manrope and DM Mono
 - TypeScript 5.9
 
-No analytics, cookies, database, or runtime third-party scripts.
+No analytics, cookies, database, or page-load third-party iframes.
+
+### Video
+
+All six videos are self-hosted, web-optimised H.264/AAC MP4s:
+
+- **HyugaLife client testimonial** (`public/videos/hyugalife-testimonial.mp4`, 5.1 MB, 54.7 s, 720×1280) — original Google Drive master downloaded, transcoded with ffmpeg (`+faststart`, CRF 26), poster extracted at 00:06, played through a native `<video>` element with a custom play facade.
+- **Five creator reels** (`public/videos/reels/*.mp4`, 47 MB total, 720×1280, CRF 28) — downloaded from the five public Instagram reels on the original Conbray site with `yt-dlp` and transcoded locally. Reels use `preload="none"`, so nothing downloads until a visitor presses Play; `Watch on Instagram` on each card opens its exact source reel in a new tab.
+- The Google Drive embed is no longer used. No YouTube/Instagram iframe can fail to load.
 
 **Lighthouse (mobile, local production build):**
 
 | Page | Performance | Accessibility | Best Practices | SEO |
 |---|---|---|---|---|
 | `/` | 100 | 100 | 100 | 100 |
-| `/work/mosaic-wellness` | 100 | 100 | 100 | 100 |
+| `/work/hyugalife` | 100 | 100 | 100 | 100 |
 
-LCP 1.0 s on the homepage, CLS 0, TBT 60 ms. No horizontal overflow at 1440 / 1024 / 768 / 390 px.
+LCP 0.9 s, CLS 0, TBT 40 ms on both pages. No horizontal overflow at 1440 / 1024 / 768 / 390 px. All six self-hosted videos were played and verified in a real browser (readyState 4, audio included, one reel at a time).
 
 ---
 
@@ -45,12 +53,12 @@ LCP 1.0 s on the homepage, CLS 0, TBT 60 ms. No horizontal overflow at 1440 / 10
 
 | Route | Purpose |
 |---|---|
-| `/` | Homepage: hero, proof band, work, services, verticals, why Conbray, process, creator reels, creator CTA, contact |
-| `/work/hyugalife` | HyugaLife case file + client testimonial (click-to-load Google Drive player) |
+| `/` | Homepage: hero, proof band, work, **HyugaLife client testimonial**, services, verticals, why Conbray, process, **playable creator reels**, creator CTA, contact |
+| `/work/hyugalife` | HyugaLife case file + the native client testimonial film |
 | `/work/mosaic-wellness` | Mosaic Wellness GLP-1 campaign case file |
 | `/work/flipkart` | Flipkart live-commerce case file |
 | `/work/muscleblaze` | MuscleBlaze fitness micro-creator campaign case file |
-| `/privacy` | Privacy Policy (updated for the mailto brief builder and click-to-load embed) |
+| `/privacy` | Privacy Policy (updated for the mailto brief builder and self-hosted video) |
 | `/terms` | Terms of Use (migrated from the original site) |
 | `/sitemap.xml`, `/robots.txt` | Generated from `NEXT_PUBLIC_SITE_URL` (default `https://conbray.com`) |
 
@@ -87,7 +95,8 @@ All business claims come from the original Conbray site. Key guardrails:
 - **"Also in the mix"** brands (HealthKart, Alpino, Pintola, Rareism, Bear House, Purple, Brillare) are described as consults, one-off collabs and conversations in motion, not retained clients.
 - The **Dr. Abhinav Garg GLP-1 reel** is credited as a health explainer, not as a Mosaic Wellness deliverable.
 - **No invented quotes, metrics, awards, team, founding year, social links or addresses.**
-- The **HyugaLife video testimonial** is the original Google Drive asset, kept with neutral on-page framing and a click-to-load player.
+- **Stock photography is disclosed:** the footer notes that some licensed stock is used for illustration and people shown are models, not Conbray clients, creators or staff. Real creator posts and the real HyugaLife testimonial are used wherever possible.
+- The **HyugaLife video testimonial** is the original Google Drive master (54.6 s, 4K portrait), compressed to a 720×1280 H.264 MP4 and self-hosted so it plays natively on the homepage and the HyugaLife case page. The original neutral framing is kept; speaker identity and written quotes remain unconfirmed. The "In this video" summary bullets are paraphrased from the recording.
 - "More case studies coming soon" from the old site was intentionally removed.
 
 See [`docs/DESIGN.md` §7](docs/DESIGN.md) and [`research/content-audit.md`](research/content-audit.md) for the full rules.
@@ -116,24 +125,26 @@ app/
   sitemap.ts, robots.ts
 components/
   site-header.tsx, site-footer.tsx, wordmark.tsx
-  reveal.tsx, count-up.tsx, legal-page.tsx
-  home/                         # one component per homepage chapter
-  case/testimonial-video.tsx
+  reveal.tsx, count-up.tsx, legal-page.tsx, hash-link.tsx
+  testimonial-player.tsx        # native HyugaLife video player with play facade
+  home/                         # homepage chapters + testimonial-band.tsx
 lib/content.ts                  # single source of truth for all site copy + case data
 public/
   images/clients/               # original Conbray client logos
   images/reels/                 # real stills from Conbray's five Instagram collabs
-  images/site/                  # wordmark, sourced Pexels photography
+  images/site/                  # sourced Pexels photography (verticals, services, cases)
+  images/testimonials/          # HyugaLife testimonial poster
+  videos/                       # self-hosted testimonial + reel MP4s
   og.jpg, favicon.svg, favicon.ico, apple-touch-icon.png
 docs/DESIGN.md                  # design philosophy + system + QA notes
-research/                       # six research tracks (see below)
+research/                       # research tracks (see below)
 ```
 
 ---
 
 ## Research tracks
 
-Six specialist agents worked in parallel before and during the build:
+Nine specialist agents worked in parallel before and during the build:
 
 1. **Content & brand audit** → [`research/content-audit.md`](research/content-audit.md)
 2. **Design reference synthesis** (from the two X threads) → [`research/design-references.md`](research/design-references.md)
@@ -141,6 +152,9 @@ Six specialist agents worked in parallel before and during the build:
 4. **Copy & SEO deck** → [`research/copy-deck.md`](research/copy-deck.md)
 5. **Interaction lab & reduced-motion specs** → [`research/interaction-lab.md`](research/interaction-lab.md)
 6. **Visual asset sourcing & curation** → [`research/assets-manifest.md`](research/assets-manifest.md)
+7. **Representation audit (whole site)** → [`research/representation-audit.md`](research/representation-audit.md)
+8. **Male + mixed creator image sourcing** → [`research/gender-balance-manifest.md`](research/gender-balance-manifest.md)
+9. **Reference library pack** → separate [`references`](https://github.com/BinarySpecter/references) repo
 
 Reference threads supplied by the client:
 

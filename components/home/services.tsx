@@ -10,22 +10,22 @@ import { Reveal } from "@/components/reveal";
 const SERVICE_MEDIA = [
   {
     src: "/images/site/service-sourcing.jpg",
-    alt: "A creator street-style portrait at a blue doorway.",
+    alt: "Street-style portrait of a woman in a yellow floral saree and denim jacket.",
     position: "50% 28%",
   },
   {
-    src: "/images/site/service-management.jpg",
-    alt: "A creator holding a camera, ready to shoot.",
-    position: "50% 30%",
+    src: "/images/site/service-collab.jpg",
+    alt: "A mixed group of creators filming outdoors with a camera and phones.",
+    position: "50% 38%",
   },
   {
-    src: "/images/site/service-reporting.jpg",
-    alt: "A creator reviewing notes at a desk.",
+    src: "/images/site/service-analytics.jpg",
+    alt: "Professional working on a laptop at a desk.",
     position: "50% 30%",
   },
   {
     src: "/images/site/service-ambassador.jpg",
-    alt: "A creator smiling on a phone call.",
+    alt: "Woman in a green and gold saree smiling on a phone.",
     position: "50% 30%",
   },
 ];
@@ -37,7 +37,7 @@ export function Services() {
   const media = SERVICE_MEDIA[active];
 
   return (
-    <section id="services" aria-labelledby="services-heading" className="section-pad scroll-mt-20 bg-paper-soft">
+    <section id="services" aria-labelledby="services-heading" className="section-pad scroll-mt-4 bg-paper-soft">
       <div className="container-x">
         <Reveal className="max-w-[56rem]">
           <h2 id="services-heading" className="section-title">

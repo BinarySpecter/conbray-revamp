@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
 import { ArrowUpRight, List, X } from "@phosphor-icons/react";
 import { NAV_LINKS, SITE } from "@/lib/content";
 import { Wordmark } from "@/components/wordmark";
+import { HashLink } from "@/components/hash-link";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -58,18 +58,18 @@ export function SiteHeader() {
 
           <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
             {NAV_LINKS.map((link) => (
-              <Link
+              <HashLink
                 key={link.href}
                 href={link.href}
                 className="nav-link text-[0.92rem] font-semibold tracking-[-0.01em] text-ink/75 transition-colors hover:text-ink"
               >
                 {link.label}
-              </Link>
+              </HashLink>
             ))}
           </nav>
 
           <div className="flex items-center gap-3">
-            <Link
+            <HashLink
               href="/#contact"
               className="group hidden items-center gap-2 rounded-full bg-ink py-3 pl-5 pr-4 text-[0.86rem] font-bold tracking-[-0.01em] text-paper transition-colors duration-200 hover:bg-signal hover:text-ink active:translate-y-px sm:inline-flex"
             >
@@ -79,7 +79,7 @@ export function SiteHeader() {
                 aria-hidden="true"
                 className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
-            </Link>
+            </HashLink>
             <button
               type="button"
               onClick={() => setOpen((value) => !value)}
@@ -114,7 +114,7 @@ export function SiteHeader() {
                     transition={{ delay: 0.05 + index * 0.045, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                     className="border-b border-ink/12"
                   >
-                    <Link
+                    <HashLink
                       href={link.href}
                       onClick={() => setOpen(false)}
                       className="flex items-baseline justify-between py-4 font-display text-[2.6rem] font-extrabold uppercase leading-[0.95] tracking-[-0.05em] text-ink transition-colors hover:text-signal"
@@ -123,7 +123,7 @@ export function SiteHeader() {
                       <span className="font-mono text-[0.68rem] font-normal tracking-[0.12em] text-ink/65">
                         0{index + 1}
                       </span>
-                    </Link>
+                    </HashLink>
                   </motion.div>
                 ))}
               </nav>
@@ -134,14 +134,14 @@ export function SiteHeader() {
                 transition={{ delay: 0.25, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                 className="mt-10 space-y-5"
               >
-                <Link
+                <HashLink
                   href="/#contact"
                   onClick={() => setOpen(false)}
                   className="flex w-full items-center justify-between rounded-full bg-ink px-6 py-4 text-base font-bold text-paper transition-colors hover:bg-signal hover:text-ink"
                 >
                   Start a campaign
                   <ArrowUpRight size={20} weight="bold" aria-hidden="true" />
-                </Link>
+                </HashLink>
                 <div className="flex flex-col gap-1 text-sm font-medium text-ink/70">
                   <a href={`mailto:${SITE.email}`} className="hover:text-ink">
                     {SITE.email}

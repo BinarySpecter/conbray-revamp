@@ -12,7 +12,7 @@ const PERKS = [
 
 export function CreatorsCta() {
   return (
-    <section id="creators" aria-labelledby="creators-heading" className="relative scroll-mt-20 overflow-hidden bg-cobalt text-paper">
+    <section id="creators" aria-labelledby="creators-heading" className="relative scroll-mt-4 overflow-hidden bg-cobalt text-paper">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-32 -top-32 size-[30rem] rounded-full border-[64px] border-paper/[0.06]"
@@ -75,7 +75,7 @@ export function CreatorsCta() {
               <div className="relative aspect-[4/5] overflow-hidden rounded-[26px] bg-ink shadow-[0_34px_70px_-34px_rgba(0,0,0,0.65)]">
                 <Image
                   src="/images/site/creator-cta.jpg"
-                  alt="A creator lit by a ring light, ready to film."
+                  alt="Ring-light portrait representing creator production."
                   fill
                   sizes="(min-width: 1024px) 390px, 82vw"
                   className="object-cover"
