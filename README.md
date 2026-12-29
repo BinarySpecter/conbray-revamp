@@ -2,8 +2,8 @@
 
 A ground-up revamp of [Conbray](https://conbray.com/), an India-based influencer marketing agency connecting brands with vetted creators across fitness, beauty, lifestyle, D2C, finance and consumer tech.
 
-**Live site:** _to be added after Vercel deploy_  
-**Repository:** `https://github.com/BinarySpecter/conbray-revamp`
+**Live site:** [https://conbray-revamp.vercel.app](https://conbray-revamp.vercel.app)  
+**Repository:** [https://github.com/BinarySpecter/conbray-revamp](https://github.com/BinarySpecter/conbray-revamp)
 
 ---
 
@@ -37,7 +37,7 @@ No analytics, cookies, database, or runtime third-party scripts.
 | `/` | 100 | 100 | 100 | 100 |
 | `/work/mosaic-wellness` | 100 | 100 | 100 | 100 |
 
-LCP 0.9 s on the homepage, CLS 0, TBT 60 ms. No horizontal overflow at 1440 / 1024 / 768 / 390 px.
+LCP 1.0 s on the homepage, CLS 0, TBT 60 ms. No horizontal overflow at 1440 / 1024 / 768 / 390 px.
 
 ---
 
@@ -160,10 +160,10 @@ Reference threads supplied by the client:
 
 ## Deployment
 
-Deployed on Vercel. Any push to the default branch can redeploy automatically once the GitHub repo is connected in the Vercel dashboard. Manual CLI deploy:
+Deployed on Vercel at **https://conbray-revamp.vercel.app** and linked to this GitHub repository (`BinarySpecter/conbray-revamp`, branch `main`), so future pushes can deploy automatically.
 
-```bash
-vercel --prod
-```
+- Vercel project: `conbray-revamp` (team `chetanchittoris-projects`)
+- Production env: `NEXT_PUBLIC_SITE_URL=https://conbray-revamp.vercel.app` (used for canonical URLs, OG image URLs, sitemap and robots)
+- Manual deploy: `vercel --prod`
 
-Set `NEXT_PUBLIC_SITE_URL` in Vercel project settings if the production domain differs from `https://conbray.com`.
+When the site moves to Conbray's own domain, change `NEXT_PUBLIC_SITE_URL` in Vercel project settings to `https://conbray.com` (or the chosen primary domain), redeploy, and decide whether `conbray-net.com` should 301 to it. The email `connect@conbray-net.com` is independent of the website domain and remains unchanged in the code.

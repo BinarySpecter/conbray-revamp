@@ -4,6 +4,8 @@
 >
 > **Design read:** A creator-led growth studio for brand marketers and founders in India, rebuilt as a bold editorial campaign desk — warm paper, black ink, signal orange, blueprint cobalt, oversized grotesk type, real creator posts, and motion with a job to do.
 
+**Live:** [conbray-revamp.vercel.app](https://conbray-revamp.vercel.app) · **Repo:** [BinarySpecter/conbray-revamp](https://github.com/BinarySpecter/conbray-revamp)
+
 ---
 
 ## 1. Why the old site had to go
@@ -244,7 +246,7 @@ If Conbray later wants server-side delivery, wire the submit handler to a form e
 
 | Page | Performance | Accessibility | Best Practices | SEO | LCP | CLS | TBT |
 |---|---|---|---|---|---|---|---|
-| `/` | 100 | 100 | 100 | 100 | 0.9 s | 0 | 60 ms |
+| `/` | 100 | 100 | 100 | 100 | 1.0 s | 0 | 60 ms |
 | `/work/mosaic-wellness` | 100 | 100 | 100 | 100 | 1.8 s | 0 | 30 ms |
 
 - TypeScript `tsc --noEmit`: clean.

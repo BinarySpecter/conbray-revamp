@@ -33,3 +33,4 @@ next-env.d.ts
 # local research working files
 /research/screenshots
 /research/original/assets
+.env*
