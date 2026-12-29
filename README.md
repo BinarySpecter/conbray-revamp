@@ -153,7 +153,7 @@ Reference threads supplied by the client:
 
 - **Client logos:** HyugaLife, Mosaic Wellness, Flipkart and MuscleBlaze, carried over from the original site and used only to describe work Conbray has done with them. All marks belong to their respective owners; no endorsement is implied.
 - **Creator reel stills:** cropped from the five public Instagram posts linked on the homepage and original site. Full links and handles are on each card.
-- **Editorial photography:** 18 photos from [Pexels](https://www.pexels.com/license/) under the free Pexels License (commercial use, no attribution required). Photographers include Sayantan Dhar, upender photography, THEMRSINGH, Aman Bakshi, Harsh Photographer, ALOK DAS, Rohit Sharma, Anurag Jamwal, Divya Modi, Rajib Ahmed, Sanket Mishra, Zura Modebadze, Anil Sharma, Satyam Pixels and George Milton. Full source URLs and per-file usage notes are in [`research/assets-manifest.md`](research/assets-manifest.md).
+- **Editorial photography:** 18 photos were sourced from [Pexels](https://www.pexels.com/license/) under the free Pexels License (commercial use, no attribution required); 15 are wired into production pages and the full set is kept in `research/assets-sourced/` with source URLs. Photographers include Sayantan Dhar, upender photography, THEMRSINGH, Aman Bakshi, Harsh Photographer, ALOK DAS, Rohit Sharma, Anurag Jamwal, Divya Modi, Rajib Ahmed, Sanket Mishra, Zura Modebadze, Anil Sharma, Satyam Pixels and George Milton. Full source URLs and per-file usage notes are in [`research/assets-manifest.md`](research/assets-manifest.md).
 - **Conbray logo:** original 1600×1600 asset preserved at `public/images/site/conbray-logo.png` for structured data/legacy reference; header/footer wordmark rebuilt in type/CSS.
 
 ---
