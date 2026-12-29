@@ -59,6 +59,7 @@ export function ProofBand() {
                       width={72}
                       height={72}
                       sizes="72px"
+                      loading="eager"
                       className="size-[58px] rounded-[14px] object-cover transition-transform duration-300 group-hover:scale-105 md:size-[64px]"
                     />
                   </div>

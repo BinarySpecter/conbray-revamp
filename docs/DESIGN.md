@@ -176,7 +176,7 @@ Motion is authored in four tiers:
 
 1. **Load choreography (once):** headline lines rise behind masks, sub/CTAs fade up, match deck settles in. 0.8–1.0 s total, expo easing.
 2. **Signature interaction:** the CLICK disc. A real `<button>` with a visible focus ring, tooltip-like ring copy, and `aria-live` announcement. Reduced motion keeps the state change but disables the particle burst and spring.
-3. **Narrative scroll:** count-up stats, reveal-on-enter sections, process thread, marquee. Everything is transform/opacity only. The marquee pauses on hover/focus and wraps statically under reduced motion.
+3. **Narrative scroll:** only the process thread (transform-only line fill) and the marquee animate on scroll/over time. Section reveal-on-enter and stat count-ups were deliberately removed after mobile testing: blank-but-present blocks and resetting numbers felt like the page "zapping" on phones. Every section is now visible from first paint, and the marquee pauses on hover/focus and wraps statically under reduced motion.
 4. **Micro-feedback:** underlines, arrow shifts, button press, image zooms, card elevation, accordion height. 150–300 ms, all interruptible.
 
 **Reduced motion:** `prefers-reduced-motion: reduce` removes CSS animation, disables spark bursts and springy card swaps, sets the process line to complete, and turns the marquee into wrapped static content. Motion hooks (`useReducedMotion`) handle JS-driven pieces.
@@ -247,12 +247,13 @@ If Conbray later wants server-side delivery, wire the submit handler to a form e
 - No third-party scripts, no analytics/cookies, no fonts fetched from Google at runtime.
 - All video is self-hosted H.264/AAC MP4 with `+faststart`. Testimonial uses `preload="metadata"` + poster; reels use `preload="none"` + poster, so no video bytes download until Play. No third-party iframe is loaded on page load. The testimonial includes a plain fallback file link and a paraphrased "In this video" summary for visitors who cannot or do not want to play audio.
 - Static generation for all routes; sitemap, robots, JSON-LD, Open Graph, Twitter card, canonical URLs.
+- **Mobile scroll stability:** scroll-triggered opacity/translate reveals and count-up resets were removed. All proof numbers and brand logos are server-rendered visible and the four logos are eager-loaded, so fast momentum scrolling never lands on blank blocks. The hero and 404 use `100svh` instead of `100dvh`, preventing mobile browser-bar resize from reflowing the hero and shifting scroll position below it. Process-line progress remains a transform-only scroll effect. Verified at 390×844: stat "50+" and all four logos are loaded before scroll; smooth-scroll to the proof band records zero layout shifts and a stable scrollY.
 
 ### QA results (local production build, Lighthouse mobile defaults)
 
 | Page | Performance | Accessibility | Best Practices | SEO | LCP | CLS | TBT |
 |---|---|---|---|---|---|---|---|
-| `/` | 100 | 100 | 100 | 100 | 0.9 s | 0 | 40 ms |
+| `/` | 100 | 100 | 100 | 100 | 0.9 s | 0 | 70 ms |
 | `/work/hyugalife` | 100 | 100 | 100 | 100 | 0.9 s | 0 | 40 ms |
 
 - TypeScript `tsc --noEmit`: clean.

@@ -1,37 +1,26 @@
-"use client";
-
 import type { ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
 
 type RevealProps = {
   children: ReactNode;
   className?: string;
+  /** Kept for API compatibility; scroll-triggered reveals are intentionally disabled. */
   delay?: number;
   y?: number;
   amount?: number;
   as?: "div" | "section" | "li" | "article" | "span" | "p";
 };
 
-export function Reveal({
-  children,
-  className = "",
-  delay = 0,
-  y = 26,
-  amount = 0.25,
-  as = "div",
-}: RevealProps) {
-  const reduce = useReducedMotion();
-  const Comp = motion[as];
-
-  return (
-    <Comp
-      initial={reduce ? false : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount }}
-      transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
-      className={className}
-    >
-      {children}
-    </Comp>
-  );
+/**
+ * Static section wrapper.
+ *
+ * Earlier versions started every section at opacity: 0 and waited for an
+ * IntersectionObserver before fading it in. On phones, fast momentum scroll
+ * (and Safari delaying observer callbacks) left whole blocks blank until the
+ * scroll settled, then everything animated in at once. Content is now always
+ * rendered visible; above-the-fold motion lives in CSS keyframes and
+ * interaction-driven motion (CLICK deck, video, process thread).
+ */
+export function Reveal({ children, className = "", as = "div" }: RevealProps) {
+  const Tag = as;
+  return <Tag className={className}>{children}</Tag>;
 }

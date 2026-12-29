@@ -61,7 +61,7 @@ export function Hero() {
         className="hero-grid-lines pointer-events-none absolute inset-0"
       />
 
-      <div className="container-x relative flex min-h-[calc(100dvh-64px)] flex-col justify-between pb-6 pt-5 md:min-h-[calc(100dvh-72px)] md:pb-8 md:pt-8">
+      <div className="container-x relative flex min-h-[calc(100svh-64px)] flex-col justify-between pb-6 pt-5 md:min-h-[calc(100svh-72px)] md:pb-8 md:pt-8">
         <div>
           <div className="hero-fade flex items-center justify-between gap-4 border-b border-ink/15 pb-3.5">
             <p className="label flex items-center gap-2.5 text-ink/65">

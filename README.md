@@ -23,7 +23,7 @@ The new site is built as an editorial **Campaign Desk**: a poster-grade typograp
 - **Next.js 16.5** (App Router, fully static output)
 - **React 19.3**
 - **Tailwind CSS v4** + a small token/component layer in `app/globals.css`
-- **Motion** (`motion/react`) for hero load choreography, card swaps, reveals, count-up and scroll-linked process line
+- **Motion** (`motion/react`) for the hero match-card swaps, service panel state, scroll-linked process thread and reduced-motion handling. Hero load choreography, marquee and hover states are CSS
 - **Phosphor Icons** (`@phosphor-icons/react`)
 - **next/font** self-hosting Bricolage Grotesque, Manrope and DM Mono
 - TypeScript 5.9
@@ -45,7 +45,9 @@ All six videos are self-hosted, web-optimised H.264/AAC MP4s:
 | `/` | 100 | 100 | 100 | 100 |
 | `/work/hyugalife` | 100 | 100 | 100 | 100 |
 
-LCP 0.9 s, CLS 0, TBT 40 ms on both pages. No horizontal overflow at 1440 / 1024 / 768 / 390 px. All six self-hosted videos were played and verified in a real browser (readyState 4, audio included, one reel at a time).
+LCP 0.9 s, CLS 0, TBT 40–70 ms. No horizontal overflow at 1440 / 1024 / 768 / 390 px. All six self-hosted videos were played and verified in a real browser (readyState 4, audio included, one reel at a time).
+
+**Mobile scroll stability:** no section is hidden behind a scroll-triggered reveal or count-up. Every section and every stat is present and visible in the server-rendered HTML; proof-band numbers are static and the four brand logos are eager-loaded. The hero uses `100svh` (not `100dvh`) so mobile browser-bar show/hide does not resize and shift the page. Simulated mobile smooth scroll to the proof band recorded **0 layout shifts** and a stable scroll position.
 
 ---
 

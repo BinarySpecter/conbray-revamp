@@ -15,7 +15,7 @@ export default function NotFound() {
     <>
       <SiteHeader />
       <main id="main" className="relative overflow-hidden bg-paper">
-        <div className="container-x flex min-h-[calc(100dvh-72px)] flex-col justify-center py-16">
+        <div className="container-x flex min-h-[calc(100svh-72px)] flex-col justify-center py-16">
           <p className="label text-ink/65">Error 404</p>
           <h1 className="mt-5 font-display text-[clamp(3.4rem,10vw,9.5rem)] font-extrabold uppercase leading-[0.84] tracking-[-0.065em] text-ink">
             Lost in <span className="text-signal">the feed.</span>
