@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conbray — Creators X Brands | Influencer Marketing Agency, India</title>
+<meta name="description" content="Conbray is an India-based influencer marketing agency connecting brands with a vetted network of creators across fitness, beauty, lifestyle, D2C, finance and consumer tech. Worked with 50+ brands including HyugaLife, Mosaic Wellness and Flipkart.">
+<link rel="canonical" href="https://conbray-net.com/">
+
+<!-- Open Graph / WhatsApp / LinkedIn / Facebook preview -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Conbray — Creators X Brands">
+<meta property="og:description" content="India-based influencer marketing agency connecting brands with a vetted network of creators across fitness, beauty, lifestyle, D2C, finance and consumer tech. 50+ brands and counting.">
+<meta property="og:image" content="https://conbray-net.com/images/og-image.jpg">
+<meta property="og:url" content="https://conbray-net.com/">
+<meta property="og:site_name" content="Conbray">
+<meta property="og:locale" content="en_IN">
+
+<!-- Twitter/X card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Conbray — Creators X Brands">
+<meta name="twitter:description" content="India-based influencer marketing agency connecting brands with a vetted network of creators across fitness, beauty, lifestyle, D2C, finance and consumer tech. 50+ brands and counting.">
+<meta name="twitter:image" content="https://conbray-net.com/images/og-image.jpg">
+
+<link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="images/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="images/favicon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===========================================================
+   CONBRAY — creators X brands
+   Design tokens
+   =========================================================== */
+:root{
+  --cream:        #efebda;
+  --cream-soft:   #f7f4e9;
+  --cream-line:   #ddd7bd;
+  --orange:       #f14c2f;
+  --orange-dark:  #c93d22;
+  --charcoal:     #262422;
+  --charcoal-soft:#4a4642;
+  --gold:         #e8a33d;
+
+  --display: "Anton", "Arial Narrow", sans-serif;
+  --body: "Work Sans", "Segoe UI", sans-serif;
+
+  --max: 1180px;
+  --gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+*, *::before, *::after{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  *, *::before, *::after{ animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+body{
+  margin:0;
+  background: var(--cream);
+  color: var(--charcoal);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img{ max-width:100%; display:block; }
+a{ color: inherit; }
+
+.wrap{
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 3rem);
+}
+
+h1,h2,h3,h4{
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.98;
+  margin: 0;
+}
+
+p{ margin: 0; }
+
+.eyebrow-label{
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--orange-dark);
+}
+
+/* focus visibility */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{
+  outline: 3px solid var(--orange-dark);
+  outline-offset: 2px;
+}
+
+/* ---------- buttons ---------- */
+.btn{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 2px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.btn-primary{
+  background: var(--orange);
+  color: var(--cream-soft);
+}
+.btn-primary:hover{ background: var(--orange-dark); }
+.btn-outline{
+  background: transparent;
+  border-color: var(--charcoal);
+  color: var(--charcoal);
+}
+.btn-outline:hover{ background: var(--charcoal); color: var(--cream); }
+.btn-outline-light{
+  background: transparent;
+  border-color: var(--cream);
+  color: var(--cream);
+}
+.btn-outline-light:hover{ background: var(--cream); color: var(--charcoal); }
+
+/* ---------- nav ---------- */
+.site-header{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--cream);
+  border-bottom: 1px solid var(--cream-line);
+}
+.nav{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  padding: 0.9rem 0;
+}
+.nav-logo img{ height: 34px; width:auto; }
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap: 2.1rem;
+  list-style:none;
+  margin:0; padding:0;
+}
+.nav-links a{
+  text-decoration:none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--charcoal);
+  position: relative;
+}
+.nav-links a::after{
+  content:"";
+  position:absolute; left:0; right:0; bottom:-4px;
+  height: 3px; background: var(--orange);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.2s ease;
+}
+.nav-links a:hover::after{ transform: scaleX(1); }
+.nav-cta{ display:flex; align-items:center; gap:1rem; }
+.nav-toggle{
+  display:none;
+  background:none; border:none; cursor:pointer;
+  flex-direction: column; gap:5px; padding: 6px;
+}
+.nav-toggle span{ width:24px; height:2px; background:var(--charcoal); display:block; }
+
+/* ---------- hero ---------- */
+.hero{
+  padding: clamp(3rem, 8vw, 6rem) 0 clamp(2.5rem, 6vw, 4rem);
+  overflow: hidden;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: var(--gap);
+  align-items: start;
+}
+.hero-headline{
+  font-size: clamp(2.6rem, 6.4vw, 5.4rem);
+}
+.hero-headline .hl{
+  background: var(--orange);
+  color: var(--cream-soft);
+  padding: 0 0.15em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.hero-sub{
+  max-width: 34ch;
+  font-size: 1.08rem;
+  color: var(--charcoal-soft);
+  margin-top: 1.4rem;
+}
+.hero-actions{
+  display:flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+.hero-side{
+  border-left: 3px solid var(--charcoal);
+  padding-left: 1.4rem;
+  font-size: 1.02rem;
+  color: var(--charcoal-soft);
+  margin-top: 0.6rem;
+}
+.hero-side .hero-side-2{
+  margin-top: 1.6rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--cream-line);
+}
+.hero-side strong{ color: var(--charcoal); font-weight: 700; }
+
+.stat-row{
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 2px solid var(--charcoal);
+  border-bottom: 2px solid var(--charcoal);
+}
+.stat{
+  padding: 1.4rem 1rem;
+  border-left: 2px solid var(--charcoal);
+}
+.stat:first-child{ border-left: none; padding-left:0; }
+.stat-num{
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  color: var(--orange);
+}
+.stat-label{
+  font-size: 0.82rem;
+  color: var(--charcoal-soft);
+  margin-top: 0.3rem;
+}
+
+/* ---------- vertical strip (marquee) ---------- */
+.vertical-strip{
+  background: var(--charcoal);
+  color: var(--cream);
+  padding: 1.1rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee{
+  display:inline-flex;
+  gap: 2.5rem;
+  animation: scroll-left 32s linear infinite;
+}
+.marquee span{
+  font-family: var(--display);
+  font-size: 1.15rem;
+  letter-spacing: 0.03em;
+  color: var(--cream);
+}
+.marquee span em{
+  font-style: normal;
+  color: var(--gold);
+  margin-right: 0.6rem;
+}
+@keyframes scroll-left{
+  from{ transform: translateX(0); }
+  to{ transform: translateX(-50%); }
+}
+
+/* ---------- section basics ---------- */
+section{ padding: clamp(3.5rem, 8vw, 6rem) 0; }
+.section-head{
+  display:flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-bottom: clamp(2rem, 5vw, 3.2rem);
+}
+.section-title{
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+}
+.section-kicker{
+  font-family: var(--body);
+  font-weight: 600;
+  color: var(--orange-dark);
+  margin-bottom: 0.6rem;
+  display:block;
+}
+.section-note{
+  max-width: 40ch;
+  color: var(--charcoal-soft);
+  font-size: 1rem;
+}
+
+/* ---------- services ---------- */
+.services-grid{
+  display:grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--charcoal);
+  border: 1px solid var(--charcoal);
+}
+.service-card{
+  background: var(--cream-soft);
+  padding: 2.2rem;
+}
+.service-index{
+  font-family: var(--display);
+  font-size: 0.95rem;
+  color: var(--orange);
+  display:block;
+  margin-bottom: 1rem;
+}
+.service-card h3{
+  font-size: 1.5rem;
+  margin-bottom: 0.7rem;
+}
+.service-card p{
+  color: var(--charcoal-soft);
+  font-size: 0.98rem;
+  max-width: 42ch;
+}
+
+/* ---------- why us ---------- */
+.why{
+  background: var(--charcoal);
+  color: var(--cream);
+}
+.why .section-kicker{ color: var(--gold); }
+.why-grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  align-items: start;
+}
+.why-statement{
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.25;
+}
+.why-list{
+  list-style:none;
+  margin:0; padding:0;
+  display:flex; flex-direction:column;
+}
+.why-list li{
+  border-top: 1px solid rgba(239,235,218,0.25);
+  padding: 1.3rem 0;
+  display:grid;
+  grid-template-columns: 2.4rem 1fr;
+  gap: 1rem;
+}
+.why-list li:last-child{ border-bottom: 1px solid rgba(239,235,218,0.25); }
+.why-list .mark{
+  color: var(--orange);
+  font-family: var(--display);
+  font-size: 1.3rem;
+}
+.why-list h4{
+  font-family: var(--body);
+  text-transform:none;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+.why-list p{ color: rgba(239,235,218,0.75); font-size: 0.94rem; }
+
+/* ---------- verticals cards ---------- */
+.verticals-grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+}
+.vertical-card{
+  background: var(--cream-soft);
+  border: 1px solid var(--cream-line);
+  padding: 1.8rem;
+  position: relative;
+  overflow:hidden;
+}
+.vertical-card .chip{
+  display:inline-block;
+  background: var(--orange);
+  color: var(--cream-soft);
+  font-family: var(--display);
+  font-size: 0.8rem;
+  padding: 0.25rem 0.6rem;
+  margin-bottom: 1rem;
+}
+.vertical-card:nth-child(3n+2) .chip{ background: var(--gold); color: var(--charcoal); }
+.vertical-card:nth-child(3n) .chip{ background: var(--charcoal); color: var(--cream); }
+.vertical-card h3{
+  font-size: 1.35rem;
+  margin-bottom: 0.6rem;
+}
+.vertical-card p{
+  color: var(--charcoal-soft);
+  font-size: 0.95rem;
+}
+
+/* ---------- case studies ---------- */
+.cases{
+  padding-top: 0;
+}
+.case{
+  border-top: 1px solid var(--cream-line);
+  padding: clamp(3rem, 7vw, 5.5rem) 0;
+}
+.case:last-child{ border-bottom: 1px solid var(--cream-line); }
+.case-dark{
+  background: var(--charcoal);
+  color: var(--cream);
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+.case-grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+.case-reverse .case-grid{ direction: rtl; }
+.case-reverse .case-grid > *{ direction: ltr; }
+.case-name{
+  font-size: clamp(2.2rem, 5.4vw, 4.3rem);
+  line-height: 0.98;
+  color: var(--orange);
+  overflow-wrap: normal;
+}
+.case-dark .case-name{ color: var(--gold); }
+.case-tag{
+  display:inline-block;
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  padding: 0.3rem 0.7rem;
+  background: var(--charcoal);
+  color: var(--cream);
+  margin-bottom: 1.1rem;
+}
+.case-dark .case-tag{ background: var(--orange); color: var(--cream-soft); }
+.case-desc{
+  font-size: 1.05rem;
+  color: var(--charcoal-soft);
+  max-width: 46ch;
+  margin-top: 1.2rem;
+}
+.case-dark .case-desc{ color: rgba(239,235,218,0.78); }
+.case-stat{
+  margin-top: 1.6rem;
+  display: flex;
+  gap: 2.2rem;
+  flex-wrap: wrap;
+}
+.case-stat .num{
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+  color: var(--charcoal);
+  display:block;
+}
+.case-dark .case-stat .num{ color: var(--cream); }
+.case-stat .lbl{
+  font-size: 0.82rem;
+  color: var(--charcoal-soft);
+}
+.case-dark .case-stat .lbl{ color: rgba(239,235,218,0.65); }
+.case-badge{
+  display:inline-flex;
+  align-items:center;
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--orange-dark);
+}
+.case-dark .case-badge{ color: var(--gold); }
+.case-badge::before{
+  content: "✓";
+  display:inline-flex;
+  align-items:center; justify-content:center;
+  width: 1.3rem; height: 1.3rem;
+  border-radius: 50%;
+  background: var(--orange-dark);
+  color: var(--cream);
+  font-size: 0.75rem;
+}
+.case-dark .case-badge::before{ background: var(--gold); color: var(--charcoal); }
+.case-visual{
+  position: relative;
+  aspect-ratio: 4/3;
+  background: var(--cream-soft);
+  border: 1px solid var(--cream-line);
+  display:flex;
+  flex-direction: column;
+  align-items:center;
+  justify-content:center;
+  padding: 2rem;
+  text-align:center;
+  overflow: hidden;
+}
+.case-visual:has(.case-logo-tile){
+  padding: 1.6rem;
+  aspect-ratio: 1/1;
+  width: min(100%, 300px);
+  margin: 0 auto;
+}
+.case-logo-tile{ border-radius: 12px; }
+.case-dark .case-visual{
+  background: rgba(239,235,218,0.06);
+  border-color: rgba(239,235,218,0.18);
+}
+.case-visual .case-mark{
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  color: var(--charcoal);
+  opacity: 0.12;
+  text-align:center;
+  line-height: 1;
+}
+.case-dark .case-visual .case-mark{ color: var(--cream); opacity: 0.14; }
+
+.brandmark{
+  display:flex;
+  flex-wrap: nowrap;
+  align-items:center;
+  justify-content:center;
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 3.6vw, 2.6rem);
+  line-height: 1;
+  color: var(--charcoal);
+  text-align:center;
+  white-space: nowrap;
+}
+.brandmark .bm-block{
+  background: var(--orange);
+  color: var(--cream-soft);
+  padding: 0.08em 0.16em;
+  margin-right: 0.06em;
+}
+.case-dark .brandmark{ color: var(--cream); }
+.case-dark .brandmark .bm-block{ background: var(--gold); color: var(--charcoal); }
+.case-visual .brandmark-sub{
+  display:block;
+  margin-top: 1rem;
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--charcoal-soft);
+  text-transform: none;
+}
+.case-dark .case-visual .brandmark-sub{ color: rgba(239,235,218,0.6); }
+.case-visual:has(.case-logo-tile) .brandmark-sub{
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  margin: 0;
+  padding: 1.6rem 1rem 0.9rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0));
+  color: #fff;
+}
+.case-dark .case-visual:has(.case-logo-tile) .brandmark-sub{ color: #fff; }
+
+.case-logo-tile{
+  width: 100%;
+  height: 100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow: hidden;
+}
+.case-logo-tile img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display:block;
+}
+
+.case-note{
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  text-align:center;
+  color: var(--charcoal-soft);
+  font-size: 0.95rem;
+}
+
+/* ---------- logo wall (brands we've talked to) ---------- */
+.logowall{
+  background: var(--cream-soft);
+  border-top: 1px solid var(--cream-line);
+  border-bottom: 1px solid var(--cream-line);
+}
+.logowall-grid{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-left: 1px solid var(--cream-line);
+  border-top: 1px solid var(--cream-line);
+}
+.logowall-item{
+  border-right: 1px solid var(--cream-line);
+  border-bottom: 1px solid var(--cream-line);
+  padding: 2rem 1.2rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height: 108px;
+}
+.logowall-item span{
+  font-family: var(--display);
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  text-transform: uppercase;
+  color: var(--charcoal-soft);
+  text-align:center;
+  transition: color 0.15s ease;
+}
+.logowall-item:hover span{ color: var(--orange); }
+
+/* ---------- creators CTA ---------- */
+.creators{
+  background: var(--orange);
+  color: var(--cream-soft);
+}
+.creators-grid{
+  display:grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: var(--gap);
+  align-items: center;
+}
+.creators h2{
+  font-size: clamp(2.4rem, 5.6vw, 4rem);
+  color: var(--cream-soft);
+}
+.creators p{
+  color: rgba(250,248,241,0.9);
+  font-size: 1.08rem;
+  max-width: 42ch;
+  margin-top: 1.1rem;
+}
+.creators-actions{
+  margin-top: 1.8rem;
+  display:flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.creators .btn-primary{
+  background: var(--charcoal);
+  color: var(--cream);
+}
+.creators .btn-primary:hover{ background: #0e0d0c; }
+.creators .btn-outline-light:hover{ background: var(--cream-soft); color: var(--orange-dark); border-color: var(--cream-soft); }
+.creators-list{
+  border-left: 2px solid rgba(250,248,241,0.4);
+  padding-left: 1.4rem;
+}
+.creators-list li{
+  list-style:none;
+  padding: 0.6rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* ---------- process ---------- */
+.process-list{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+}
+.process-step{
+  border-top: 3px solid var(--charcoal);
+  padding-top: 1.2rem;
+}
+.process-step .num{
+  font-family: var(--display);
+  font-size: 2.6rem;
+  color: var(--orange);
+  display:block;
+  margin-bottom: 0.6rem;
+}
+.process-step h3{
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+.process-step p{
+  color: var(--charcoal-soft);
+  font-size: 0.94rem;
+}
+
+/* ---------- CTA / contact ---------- */
+.contact{
+  background: var(--charcoal);
+  color: var(--cream);
+}
+.contact-grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+.contact-title{
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  color: var(--cream);
+}
+.contact-title .hl{
+  background: var(--orange);
+  padding: 0 0.15em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.contact-copy{
+  color: rgba(239,235,218,0.75);
+  margin-top: 1.2rem;
+  max-width: 38ch;
+}
+.contact-info{
+  margin-top: 2.2rem;
+  display:flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.contact-info a{
+  text-decoration:none;
+  font-weight: 700;
+  font-size: 1.15rem;
+  display:flex;
+  align-items:center;
+  gap: 0.7rem;
+  width: fit-content;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgba(239,235,218,0.25);
+}
+.contact-info a .ico{
+  display:inline-flex;
+  align-items:center; justify-content:center;
+  width: 2rem; height: 2rem;
+  background: var(--orange);
+  color: var(--cream-soft);
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+.contact-info a:hover{ color: var(--orange); }
+.contact-info a:hover .ico{ background: var(--gold); color: var(--charcoal); }
+.contact-direct-note{
+  margin-top: 1.6rem;
+  font-size: 0.88rem;
+  color: rgba(239,235,218,0.6);
+  max-width: 34ch;
+}
+
+.form{
+  background: var(--cream-soft);
+  color: var(--charcoal);
+  padding: clamp(1.6rem, 3vw, 2.4rem);
+}
+.form-row{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.field{
+  margin-bottom: 1.1rem;
+  display:flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.field label{
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--charcoal-soft);
+}
+.field input, .field select, .field textarea{
+  font-family: var(--body);
+  font-size: 0.98rem;
+  padding: 0.75rem 0.85rem;
+  border: 1.5px solid var(--cream-line);
+  background: var(--cream);
+  color: var(--charcoal);
+  border-radius: 2px;
+}
+.field textarea{ resize: vertical; min-height: 100px; }
+.field input:focus, .field select:focus, .field textarea:focus{
+  border-color: var(--orange);
+}
+.form-note{
+  font-size: 0.82rem;
+  color: var(--charcoal-soft);
+  margin-top: 0.6rem;
+}
+.form-status{
+  font-size: 0.9rem;
+  margin-top: 0.8rem;
+  font-weight: 600;
+}
+.form-status.ok{ color: #2f7a4f; }
+.form-status.err{ color: var(--orange-dark); }
+
+/* ---------- footer ---------- */
+.site-footer{
+  padding: 2.6rem 0;
+  border-top: 1px solid var(--cream-line);
+}
+.footer-grid{
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+.footer-links{
+  display:flex;
+  gap: 1.6rem;
+  list-style:none;
+  margin:0; padding:0;
+}
+.footer-links a{ text-decoration:none; font-size: 0.9rem; font-weight:600; }
+.footer-links a:hover{ color: var(--orange-dark); }
+.footer-copy{
+  font-size: 0.82rem;
+  color: var(--charcoal-soft);
+}
+.footer-logo img{ height: 26px; }
+.footer-bottom{
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--cream-line);
+}
+.footer-legal{
+  display:flex; gap: 1.4rem;
+  list-style:none; margin:0; padding:0;
+}
+.footer-legal a{
+  font-size: 0.8rem;
+  color: var(--charcoal-soft);
+  text-decoration:none;
+}
+.footer-legal a:hover{ color: var(--orange-dark); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px){
+  .nav-links{ display:none; }
+  .nav-toggle{ display:flex; }
+  .nav.open .nav-links{
+    display:flex;
+    position:absolute;
+    top: 100%; left:0; right:0;
+    background: var(--cream);
+    flex-direction: column;
+    padding: 1.2rem clamp(1.25rem,4vw,3rem) 1.6rem;
+    border-bottom: 1px solid var(--cream-line);
+    gap: 1rem;
+  }
+  .hero-grid{ grid-template-columns: 1fr; }
+  .hero-side{ border-left:none; border-top: 3px solid var(--charcoal); padding-left:0; padding-top: 1rem; }
+  .services-grid{ grid-template-columns: 1fr; }
+  .why-grid{ grid-template-columns: 1fr; gap: 2rem; }
+  .verticals-grid{ grid-template-columns: 1fr 1fr; }
+  .process-list{ grid-template-columns: 1fr 1fr; }
+  .contact-grid{ grid-template-columns: 1fr; }
+  .form-row{ grid-template-columns: 1fr; }
+  .case-grid{ grid-template-columns: 1fr; }
+  .case-reverse .case-grid{ direction: ltr; }
+  .case-visual{ order: -1; aspect-ratio: 16/9; }
+  .case-visual:has(.case-logo-tile){ aspect-ratio: 1/1; }
+  .logowall-grid{ grid-template-columns: repeat(2, 1fr); }
+  .creators-grid{ grid-template-columns: 1fr; }
+  .creators-list{ border-left:none; border-top: 2px solid rgba(250,248,241,0.4); padding-left:0; padding-top: 1rem; margin-top: 1.5rem; }
+  .section-head{ flex-direction: column; align-items: flex-start; gap: 1rem; }
+}
+@media (max-width: 560px){
+  .verticals-grid{ grid-template-columns: 1fr; }
+  .process-list{ grid-template-columns: 1fr; }
+  .stat-row{ grid-template-columns: 1fr; }
+  .stat{ border-left: none !important; border-top: 2px solid var(--charcoal); padding-left: 0; padding-top: 1rem; }
+  .stat:first-child{ border-top: none; padding-top: 0; }
+}
+
+/* ---------- past collabs ---------- */
+.collabs{
+  background: var(--charcoal);
+  color: var(--cream);
+  padding: clamp(3rem, 7vw, 5.5rem) 0;
+}
+.collabs .section-kicker{ color: var(--gold); }
+.collabs .section-title{ color: var(--cream); }
+.collabs .section-note{ color: rgba(239,235,218,0.72); }
+.collabs-scroll{
+  display: flex;
+  gap: 1.3rem;
+  margin-top: 2.2rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 1rem;
+}
+.collabs-scroll::-webkit-scrollbar{ height: 6px; }
+.collabs-scroll::-webkit-scrollbar-track{ background: rgba(239,235,218,0.08); }
+.collabs-scroll::-webkit-scrollbar-thumb{ background: var(--gold); }
+.collab-card{
+  flex: 0 0 auto;
+  width: clamp(220px, 32vw, 290px);
+  aspect-ratio: 9/16;
+  background: rgba(239,235,218,0.05);
+  border: 1px solid rgba(239,235,218,0.16);
+  overflow: hidden;
+  scroll-snap-align: start;
+  position: relative;
+}
+.collab-embed{
+  width: 100%;
+  height: 100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: rgba(239,235,218,0.03);
+  overflow: hidden;
+}
+.collab-embed iframe{
+  width: 100% !important;
+  height: 100% !important;
+  border: 0;
+}
+.collab-embed blockquote.instagram-media{
+  margin: 0 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+.collab-fallback{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width: 100%;
+  height: 100%;
+  padding: 1.4rem;
+  text-align:center;
+  font-family: var(--body);
+  font-weight: 600;
+  color: var(--gold);
+  text-decoration: none;
+}
+.collab-fallback:hover{ color: var(--cream); }
+.collabs-hint{
+  margin-top: 0.8rem;
+  font-size: 0.8rem;
+  color: rgba(239,235,218,0.55);
+}
+
+/* ---------- testimonial ---------- */
+.testimonial{
+  display:grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items:center;
+  gap: clamp(1.6rem, 5vw, 4rem);
+  margin-top: clamp(2.2rem, 4vw, 3.2rem);
+  padding: clamp(1.6rem, 4vw, 3rem);
+  background: var(--charcoal);
+  color: var(--cream);
+  border-left: 6px solid var(--gold);
+}
+.testimonial-kicker{
+  font-family: var(--body);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.testimonial-title{
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  margin: .8rem 0 1rem;
+  font-size: clamp(2.2rem, 5.5vw, 4rem);
+  line-height: 1;
+  color: var(--cream);
+}
+.testimonial-text{
+  margin: 0 0 1.6rem;
+  max-width: 38ch;
+  color: rgba(239,235,218,.78);
+  line-height: 1.55;
+}
+.testimonial-by{ display:flex; align-items:center; gap:.9rem; }
+.testimonial-by img{ width:48px; height:48px; border-radius:10px; object-fit:cover; flex:none; }
+.testimonial-by span{ display:flex; flex-direction:column; line-height:1.3; }
+.testimonial-by strong{ font-size:1rem; }
+.testimonial-by em{ font-style:normal; font-size:.8rem; color:rgba(239,235,218,.6); }
+.testimonial-phone{ justify-self:center; width:100%; max-width:290px; text-align:center; }
+.testimonial-video{
+  width:100%;
+  aspect-ratio: 9/16;
+  background:#000;
+  border: 5px solid rgba(239,235,218,.14);
+  border-radius: 26px;
+  overflow:hidden;
+  box-shadow: 0 18px 50px rgba(0,0,0,.45);
+}
+.testimonial-video iframe, .testimonial-video video{
+  width:100%; height:100%; border:0; display:block; object-fit:cover;
+}
+.testimonial-alt{
+  display:inline-block;
+  margin-top:.9rem;
+  font-size:.8rem;
+  color: rgba(239,235,218,.6);
+  text-decoration: underline;
+}
+.testimonial-alt:hover{ color: var(--gold); }
+@media (max-width: 760px){
+  .testimonial{ grid-template-columns: 1fr; }
+  .testimonial-phone{ order: 2; }
+}
+
+/* ---------- collabs zigzag ---------- */
+.collabs-zigzag{
+  max-width: 780px;
+  margin: 3rem auto 0;
+  display: flow-root;
+}
+.collabs-zigzag .zz-item{
+  width: min(46%, 320px);
+  margin-bottom: 2.2rem;
+}
+.collabs-zigzag .zz-item:nth-child(odd){ float:left; clear:left; }
+.collabs-zigzag .zz-item:nth-child(even){ float:right; clear:right; margin-top: 7rem; }
+.collabs-zigzag .collab-card{
+  width: 100%;
+  aspect-ratio: 9/16;
+  scroll-snap-align: none;
+  border-radius: 18px;
+  border: 1px solid rgba(239,235,218,.2);
+  box-shadow: 0 16px 44px rgba(0,0,0,.4);
+}
+.collabs-zigzag .zz-item:nth-child(odd) .collab-card{ transform: rotate(-1.2deg); }
+.collabs-zigzag .zz-item:nth-child(even) .collab-card{ transform: rotate(1.2deg); }
+.zz-label{
+  display:block;
+  margin-top:.9rem;
+  font-size:.8rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color: rgba(239,235,218,.6);
+}
+.zz-label b{ color: var(--gold); margin-right:.5rem; }
+.collabs-zigzag .zz-item:nth-child(even) .zz-label{ text-align:right; }
+.collabs-hint{ clear: both; text-align:center; padding-top:1rem; }
+@media (max-width: 700px){
+  .collabs-zigzag .zz-item{ float:none !important; clear:none !important; width: 78%; margin: 0 0 2rem; }
+  .collabs-zigzag .zz-item:nth-child(even){ margin-left:auto; margin-top:0; }
+}
+
+</style>
+
+<!-- Structured data: helps Google understand this is a local business -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MarketingAgency",
+  "name": "Conbray",
+  "description": "Influencer marketing agency connecting brands with vetted creators across fitness, beauty, lifestyle, D2C, finance and consumer tech.",
+  "email": "connect@conbray-net.com",
+  "telephone": "+91-7428064683",
+  "url": "https://conbray-net.com/",
+  "areaServed": "IN",
+  "sameAs": []
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav wrap" id="nav">
+    <a href="#top" class="nav-logo"><img src="images/logo.png" alt="Conbray — creators X brands"></a>
+    <ul class="nav-links">
+      <li><a href="#casestudies">Work</a></li>
+      <li><a href="#collabs">Collabs</a></li>
+      <li><a href="#services">What we do</a></li>
+      <li><a href="#verticals">Verticals</a></li>
+      <li><a href="#creators">Creators</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-primary">Start a campaign</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 class="hero-headline">Creators have the reach.<br>Brands have the <span class="hl">budget</span>.<br>We make it click.</h1>
+        <p class="hero-sub">Conbray plugs brands into a vetted network of creators across fitness, beauty, lifestyle, D2C, finance and consumer tech — and runs the campaign end to end, not just the intro email.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Get a proposal</a>
+          <a href="#services" class="btn btn-outline">See what we do</a>
+        </div>
+      </div>
+      <div class="hero-side">
+        <p><strong>Straight to execution.</strong> Your brief goes directly to whoever's running the campaign — no rotating cast of account managers, no game of telephone.</p>
+        <p class="hero-side-2"><strong>Vetted, not just listed.</strong> Every creator in the network is screened for audience quality before a brand ever sees the name.</p>
+      </div>
+    </div>
+
+    <div class="wrap stat-row">
+      <div class="stat">
+        <span class="stat-num">50+</span>
+        <span class="stat-label">Brands we've worked with</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">6</span>
+        <span class="stat-label">Verticals covered</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">Direct</span>
+        <span class="stat-label">No layers between brief and execution</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERTICAL MARQUEE -->
+  <div class="vertical-strip" aria-hidden="true">
+    <div class="marquee">
+      <span><em>01</em>Fitness &amp; Nutrition</span>
+      <span><em>02</em>Lifestyle</span>
+      <span><em>03</em>Beauty</span>
+      <span><em>04</em>D2C</span>
+      <span><em>05</em>Finance</span>
+      <span><em>06</em>Consumer Tech</span>
+      <span><em>01</em>Fitness &amp; Nutrition</span>
+      <span><em>02</em>Lifestyle</span>
+      <span><em>03</em>Beauty</span>
+      <span><em>04</em>D2C</span>
+      <span><em>05</em>Finance</span>
+      <span><em>06</em>Consumer Tech</span>
+    </div>
+  </div>
+
+  <!-- CASE STUDIES -->
+  <section id="casestudies" class="cases">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Selected work</span>
+          <h2 class="section-title">Brands who've<br>put us to work.</h2>
+        </div>
+        <p class="section-note">A few of the partnerships we're proudest of — across creator programs, campaigns and live commerce.</p>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="wrap case-grid">
+        <div>
+          <span class="case-tag">Creator Program · Wellness</span>
+          <h3 class="case-name">HyugaLife</h3>
+          <p class="case-desc">We built HyugaLife's creator program from the ground up — sourcing, vetting and managing a roster that's grown to 100+ creators over an ongoing six-month partnership.</p>
+          <div class="case-stat">
+            <div><span class="num">100+</span><span class="lbl">Creators managed</span></div>
+            <div><span class="num">6 mo</span><span class="lbl">Ongoing partnership</span></div>
+          </div>
+          <span class="case-badge">Referred us to another brand</span>
+        </div>
+        <div class="case-visual">
+          <div class="case-logo-tile"><img src="images/clients/hyugalife.png" alt="HyugaLife logo"></div>
+          <span class="brandmark-sub">Creator Program · 100+ creators</span>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="testimonial">
+          <div class="testimonial-copy">
+            <span class="testimonial-kicker">Client testimonial</span>
+            <h4 class="testimonial-title">Don't take<br>our word<br>for it.</h4>
+            <p class="testimonial-text">Hear it straight from the HyugaLife team on what it's been like building their creator program with Conbray.</p>
+            <div class="testimonial-by">
+              <img src="images/clients/hyugalife.png" alt="HyugaLife logo">
+              <span><strong>HyugaLife</strong><em>Creator Program · 6-month partnership</em></span>
+            </div>
+          </div>
+          <div class="testimonial-phone">
+            <div class="testimonial-video">
+              <iframe src="https://drive.google.com/file/d/1PHeZCULVDzrQVajLHFxU_BvNYBbBj3LX/preview" title="HyugaLife testimonial" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
+            </div>
+            <a class="testimonial-alt" href="https://drive.google.com/file/d/1PHeZCULVDzrQVajLHFxU_BvNYBbBj3LX/view" target="_blank" rel="noopener">Video not loading? Watch it here ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case case-dark case-reverse">
+      <div class="wrap case-grid">
+        <div class="case-visual">
+          <div class="case-logo-tile"><img src="images/clients/mosaic-wellness.jpg" alt="Mosaic Wellness logo"></div>
+          <span class="brandmark-sub">GLP-1 Campaign · Multi-creator</span>
+        </div>
+        <div>
+          <span class="case-tag">Influencer Campaign · Health &amp; Wellness</span>
+          <h3 class="case-name">Mosaic Wellness</h3>
+          <p class="case-desc">Ran a multi-creator influencer campaign for Mosaic Wellness's GLP-1 weight-loss line — a category where creator credibility and careful messaging matter more than reach alone.</p>
+          <div class="case-stat">
+            <div><span class="num">Multi</span><span class="lbl">Creator campaign</span></div>
+            <div><span class="num">GLP-1</span><span class="lbl">Weight-loss category</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="wrap case-grid">
+        <div>
+          <span class="case-tag">Long-Term Partnership · Live Commerce</span>
+          <h3 class="case-name">Flipkart</h3>
+          <p class="case-desc">Partnered with Flipkart to help build out their live-commerce program — an ongoing, long-term collaboration where we're still hands-on today.</p>
+          <div class="case-stat">
+            <div><span class="num">Live</span><span class="lbl">Commerce program</span></div>
+            <div><span class="num">Ongoing</span><span class="lbl">Long-term partner</span></div>
+          </div>
+        </div>
+        <div class="case-visual">
+          <div class="case-logo-tile"><img src="images/clients/flipkart.jpg" alt="Flipkart logo"></div>
+          <span class="brandmark-sub">Live Commerce · Long-term</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="case case-dark case-reverse">
+      <div class="wrap case-grid">
+        <div class="case-visual">
+          <div class="case-logo-tile"><img src="images/clients/muscleblaze.png" alt="MuscleBlaze logo"></div>
+          <span class="brandmark-sub">15+ Micro-Creators · Fitness</span>
+        </div>
+        <div>
+          <span class="case-tag">Micro-Creator Campaign · Fitness</span>
+          <h3 class="case-name">MuscleBlaze</h3>
+          <p class="case-desc">Contributed to a MuscleBlaze campaign via a partner agency, running outreach and execution across a roster of 15+ micro-creators in the fitness space.</p>
+          <div class="case-stat">
+            <div><span class="num">15+</span><span class="lbl">Micro-creators</span></div>
+            <div><span class="num">Fitness</span><span class="lbl">Category focus</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <p class="case-note">More case studies — with full campaign recaps and creator testimonials — coming soon.</p>
+    </div>
+  </section>
+
+  <!-- LOGO WALL -->
+  <section class="logowall">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Also in the mix</span>
+          <h2 class="section-title">Brands we've<br>talked shop with.</h2>
+        </div>
+        <p class="section-note">Consults, one-off collabs, and conversations still in motion.</p>
+      </div>
+    </div>
+    <div class="logowall-grid">
+      <div class="logowall-item"><span>HealthKart</span></div>
+      <div class="logowall-item"><span>Alpino</span></div>
+      <div class="logowall-item"><span>Pintola</span></div>
+      <div class="logowall-item"><span>Rareism</span></div>
+      <div class="logowall-item"><span>Bear House</span></div>
+      <div class="logowall-item"><span>Purple</span></div>
+      <div class="logowall-item"><span>Brillare</span></div>
+      <div class="logowall-item"><span>+ more</span></div>
+    </div>
+  </section>
+
+  <!-- PAST COLLABS -->
+  <section class="collabs" id="collabs">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">On camera</span>
+          <h2 class="section-title">Past collabs,<br>straight from Instagram.</h2>
+        </div>
+        <p class="section-note">A handful of creator posts from campaigns we've run — across brands and verticals.</p>
+      </div>
+
+      <div class="collabs-zigzag">
+        <div class="zz-item">
+          <div class="collab-card">
+            <div class="collab-embed">
+              <iframe src="https://www.instagram.com/reel/Dbvvk-XCyKx/embed" title="Instagram reel" loading="lazy" allowfullscreen></iframe>
+            </div>
+          </div>
+          <span class="zz-label"><b>01</b> Creator collab</span>
+        </div>
+        <div class="zz-item">
+          <div class="collab-card">
+            <div class="collab-embed">
+              <iframe src="https://www.instagram.com/reel/Dd32RKdyREJ/embed" title="Instagram reel" loading="lazy" allowfullscreen></iframe>
+            </div>
+          </div>
+          <span class="zz-label"><b>02</b> Creator collab</span>
+        </div>
+        <div class="zz-item">
+          <div class="collab-card">
+            <div class="collab-embed">
+              <iframe src="https://www.instagram.com/reel/DZKCQaqJqJb/embed" title="Instagram reel" loading="lazy" allowfullscreen></iframe>
+            </div>
+          </div>
+          <span class="zz-label"><b>03</b> Creator collab</span>
+        </div>
+        <div class="zz-item">
+          <div class="collab-card">
+            <div class="collab-embed">
+              <iframe src="https://www.instagram.com/reel/Daw4UEapNFK/embed" title="Instagram reel" loading="lazy" allowfullscreen></iframe>
+            </div>
+          </div>
+          <span class="zz-label"><b>04</b> Creator collab</span>
+        </div>
+        <div class="zz-item">
+          <div class="collab-card">
+            <div class="collab-embed">
+              <iframe src="https://www.instagram.com/reel/DUVphIrDFtP/embed" title="Instagram reel" loading="lazy" allowfullscreen></iframe>
+            </div>
+          </div>
+          <span class="zz-label"><b>05</b> Creator collab</span>
+        </div>
+      </div>
+      <p class="collabs-hint">Hit play on any reel — they run right here on the page.</p>
+    </div>
+  </section>
+
+  <!-- WHAT WE DO -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">What we do</span>
+          <h2 class="section-title">Four ways in,<br>no hand-offs.</h2>
+        </div>
+        <p class="section-note">Whatever the brief looks like on day one, it moves through the same hands the whole way through.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <span class="service-index">Influencer Campaigns</span>
+          <h3>Creator sourcing &amp; matching</h3>
+          <p>We shortlist creators against the brief, not a generic follower count — audience fit, content quality, and past brand performance all factor in before a name reaches you.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-index">Execution</span>
+          <h3>Campaign management</h3>
+          <p>Briefing, negotiation, content approvals, posting schedules and usage rights — handled so you're reviewing outputs, not chasing creators.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-index">Reporting</span>
+          <h3>Performance tracking</h3>
+          <p>Reach, engagement and content performance rolled up into a clear post-campaign report you can take straight into your next budget conversation.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-index">Long-term</span>
+          <h3>Ambassador programs</h3>
+          <p>For brands that want a consistent face over months, not a one-off post — we build and manage ongoing creator partnerships.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CONBRAY -->
+  <section class="why">
+    <div class="wrap why-grid">
+      <div>
+        <span class="section-kicker">Why Conbray</span>
+        <p class="why-statement">Most agencies buffer you from the actual work with layers of account managers. We don't — your brief goes straight to whoever's running the campaign.</p>
+      </div>
+      <ul class="why-list">
+        <li>
+          <span class="mark">01</span>
+          <div>
+            <h4>A vetted network, not a directory</h4>
+            <p>Every creator in our network is screened for audience quality and content fit before they're ever pitched to a brand.</p>
+          </div>
+        </li>
+        <li>
+          <span class="mark">02</span>
+          <div>
+            <h4>No account-layer telephone game</h4>
+            <p>Your brief goes straight to whoever's running the campaign — nothing gets lost getting passed down a chain of people.</p>
+          </div>
+        </li>
+        <li>
+          <span class="mark">03</span>
+          <div>
+            <h4>Built for six verticals, not all of them</h4>
+            <p>Fitness, beauty, lifestyle, D2C, finance and consumer tech — we know these spaces well enough to push back on a bad brief.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- VERTICALS -->
+  <section id="verticals">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Where we play</span>
+          <h2 class="section-title">Six verticals.<br>Deep, not wide.</h2>
+        </div>
+        <p class="section-note">Our creator network is organised around these categories — so the shortlist you get is already relevant.</p>
+      </div>
+
+      <div class="verticals-grid">
+        <div class="vertical-card">
+          <span class="chip">Fitness</span>
+          <h3>Fitness &amp; Nutrition</h3>
+          <p>Trainers, athletes and nutrition creators with audiences that actually act on a recommendation.</p>
+        </div>
+        <div class="vertical-card">
+          <span class="chip">Lifestyle</span>
+          <h3>Lifestyle</h3>
+          <p>Everyday-life creators whose feed doubles as a product discovery channel for their audience.</p>
+        </div>
+        <div class="vertical-card">
+          <span class="chip">Beauty</span>
+          <h3>Beauty</h3>
+          <p>From skincare routines to full glam — creators with real credibility in the category.</p>
+        </div>
+        <div class="vertical-card">
+          <span class="chip">D2C</span>
+          <h3>D2C</h3>
+          <p>Creators experienced at turning a single product drop into a launch moment.</p>
+        </div>
+        <div class="vertical-card">
+          <span class="chip">Finance</span>
+          <h3>Finance</h3>
+          <p>Finance and fintech explainers who can make a product feature sound like useful advice.</p>
+        </div>
+        <div class="vertical-card">
+          <span class="chip">Consumer Tech</span>
+          <h3>Consumer Tech</h3>
+          <p>Reviewers and unboxers whose opinion audiences wait for before they buy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">How it runs</span>
+          <h2 class="section-title">Brief to report,<br>in four steps.</h2>
+        </div>
+      </div>
+
+      <div class="process-list">
+        <div class="process-step">
+          <span class="num">01</span>
+          <h3>Brief</h3>
+          <p>We get clear on goals, budget and category before a single creator name comes up.</p>
+        </div>
+        <div class="process-step">
+          <span class="num">02</span>
+          <h3>Shortlist</h3>
+          <p>You get a curated set of creators matched to the brief, with rationale for each pick.</p>
+        </div>
+        <div class="process-step">
+          <span class="num">03</span>
+          <h3>Execute</h3>
+          <p>We manage negotiation, briefing, content approvals and posting from our side.</p>
+        </div>
+        <div class="process-step">
+          <span class="num">04</span>
+          <h3>Report</h3>
+          <p>A clear performance report lands after go-live — reach, engagement, and what to do next.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREATORS -->
+  <section class="creators" id="creators">
+    <div class="wrap creators-grid">
+      <div>
+        <h2>Creator? We should talk.</h2>
+        <p>We're always looking to add creators across fitness, beauty, lifestyle, D2C and finance. No follower minimum obsession — we care more about who's actually watching you.</p>
+        <div class="creators-actions">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfq8HsYBpY2YUfk9p4xqU7b6ypQ9HCW9Mvg6YhTkLIdfWzJKw/viewform?usp=header" target="_blank" rel="noopener" class="btn btn-primary">Join as a creator</a>
+        </div>
+      </div>
+      <ul class="creators-list">
+        <li>Paid brand campaigns</li>
+        <li>Long-term brand partnerships</li>
+        <li>No spam, no random DMs</li>
+        <li>Fitness · Beauty · Lifestyle · D2C · Finance</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <h2 class="contact-title">Let's put your brand<br>in front of <span class="hl">the right</span> people.</h2>
+        <p class="contact-copy">Tell us about the campaign and we'll come back with a creator shortlist and a plan — or just email or call us directly, no form required.</p>
+        <div class="contact-info">
+          <a href="mailto:connect@conbray-net.com"><span class="ico">✉</span>connect@conbray-net.com</a>
+          <a href="tel:+917428064683"><span class="ico">☎</span>+91 74280 64683</a>
+        </div>
+        <p class="contact-direct-note">Prefer to skip the form? Email or call us directly and we'll pick it up from there.</p>
+      </div>
+
+      <form class="form" id="contactForm" action="contact.php" method="POST">
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div class="field">
+            <label for="company">Brand / company</label>
+            <input type="text" id="company" name="company" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="email">Work email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="budget">Budget range</label>
+            <select id="budget" name="budget">
+              <option value="">Select…</option>
+              <option>Under ₹1 Lakh</option>
+              <option>₹1L – ₹5L</option>
+              <option>₹5L – ₹20L</option>
+              <option>₹20L+</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="vertical">Category</label>
+            <select id="vertical" name="vertical">
+              <option value="">Select…</option>
+              <option>Fitness &amp; Nutrition</option>
+              <option>Lifestyle</option>
+              <option>Beauty</option>
+              <option>D2C</option>
+              <option>Finance</option>
+              <option>Consumer Tech</option>
+              <option>Something else</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="message">Tell us about the campaign</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send brief</button>
+        <p class="form-status" id="formStatus" role="status"></p>
+        <p class="form-note">We reply within one business day.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <a href="#top" class="footer-logo"><img src="images/logo.png" alt="Conbray"></a>
+    <ul class="footer-links">
+      <li><a href="#casestudies">Work</a></li>
+      <li><a href="#services">What we do</a></li>
+      <li><a href="#verticals">Verticals</a></li>
+      <li><a href="#creators">Creators</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="mailto:connect@conbray-net.com">connect@conbray-net.com</a></li>
+    </ul>
+  </div>
+  <div class="wrap footer-bottom">
+    <p class="footer-copy">© <span id="year"></span> Conbray. All rights reserved.</p>
+    <ul class="footer-legal">
+      <li><a href="privacy-policy.html">Privacy Policy</a></li>
+      <li><a href="terms.html">Terms of Use</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

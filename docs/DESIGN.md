@@ -1,0 +1,277 @@
+# Conbray — Design & Philosophy
+
+> **The idea in one line:** Conbray doesn't sit between creators and brands. It's the point where they click.
+>
+> **Design read:** A creator-led growth studio for brand marketers and founders in India, rebuilt as a bold editorial campaign desk — warm paper, black ink, signal orange, blueprint cobalt, oversized grotesk type, real creator posts, and motion with a job to do.
+
+---
+
+## 1. Why the old site had to go
+
+The 2025 site had good raw material and honest copy, but it read like a template assembled section by section:
+
+| What was there | Why it felt dated | What we did instead |
+|---|---|---|
+| 11+ near-identical blocks, long scroll, repeated split headers | No rhythm or hierarchy; every section shouted at the same volume | 10 deliberate sections, each with its own layout family and a clear job in the story |
+| Anton headlines everywhere + cream/orange highlight bars | Read as "2024 Canva poster" rather than a contemporary studio | Bricolage Grotesque as an expressive display/body-adjacent voice; Manrope for reading; DM Mono for indices and labels |
+| Hero had no creator or campaign imagery above the fold | An influencer agency with no proof of creators in the first viewport | A real creator × brand match deck built from actual Conbray campaign reels |
+| Four identical zig-zag case blocks with logo endcaps | Work blurred together; stats weren't given room to land | Four distinct case treatments: an orange 100+ dossier, a photo/ink split, a cobalt editorial block, and a full-width fitness strip |
+| Five Instagram iframes loading on page load | Slow, visually noisy, inconsistent | Static real reel stills in a swipeable rail that open on Instagram; Google Drive testimonial loads only when clicked |
+| "Coming soon" placeholder, generic 3-column "Why us" cards | Reduced credibility and looked unfinished | Removed "coming soon"; "Why Conbray" became a single orange typographic spread with three operating principles |
+| Contact form posted to a PHP script with no real error/success states | Opaque, untrustworthy | Validated two-step brief builder that opens a pre-filled email draft (and offers copy / edit / direct rails) |
+
+---
+
+## 2. What we learned from the reference threads
+
+The two X threads pointed to better inputs, not better decoration. We studied every destination and pulled out principles we could apply without copying anyone.
+
+### From [@RealMarvelX — "give it better design references"](https://x.com/RealMarvelX/status/2137427025379864670)
+
+| Reference | What we took | How it shows up on Conbray |
+|---|---|---|
+| **Landing Love** (`landing.love`) | Motion should be authored as part of the page narrative, not sprinkled on top | One load choreography in the hero; one scroll-linked process thread; one marquee; everything else uses restrained reveals |
+| **React Bits** (`reactbits.dev`) | Small, composable interaction primitives create delight without a heavy 3D stack | Real "Click" match-cycler with spark burst, rotating typographic ring, count-up stats, split-line reveal, magnetic-feeling hover states |
+| **Huemint** (`huemint.com`) | Test colour in real compositions and check contrast before committing | Semantic palette: paper + ink as the base (roughly 80% of the page), signal orange for action/heat, cobalt for the creator chapter, gold only on dark/blue, green/blue/yellow only as brand-accurate case accents |
+| **Haikei** (`haikei.app`) | Backgrounds should be generated shapes with intent, not generic blobs | CSS grid-paper in the hero, concentric print rings, fixed film grain, halftone-free flat colour blocks |
+| **Land-book** (`land-book.com`) | Layout families must vary; typography carries hierarchy | Poster hero, editorial proof grid, asymmetric case files, sticky ledger, bento photo grid, colour-block manifesto, ruled process, film-strip rail |
+| **Regards Design footers** (`regards.design/footer-sections`) | The footer is a designed ending, not a sitemap afterthought | Input-meets-foreground footer: big email link, two compact link groups, an oversized cropped CONBRAY wordmark, quiet legal line, back-to-top |
+
+### From [@maxinspo — "AI slop got killed with these"](https://x.com/maxinspo/status/2137138320056476066)
+
+| Reference | What we took | How it shows up on Conbray |
+|---|---|---|
+| **Hallmark** (`Nutlope/hallmark`) | Brand pages need a distinct identity system, not a UI-kit look | Ownable block wordmark, orange/ink/paper/cobalt system, custom shapes and typographic rules |
+| **Emil Kowalski's skills** (`emilkowalski/skills`) | Polish lives in timing, easing, and restraint | Short expo-out reveals, spring only where something physically changes (card swap), crisp 150–300 ms hover states |
+| **Impeccable** (`pbakaus/impeccable`) | Self-review against spacing, hierarchy, contrast, and overflow | Documented QA pass across 1440, 1024, 768, and 390 px; played-through form, accordion, menu, rail, and click interactions |
+| **Moodboard first** (`adeline-ai/moodboard-first`) | Lock references, palette, and type before writing components | Research, copy audit, asset manifest, and this document came before the final build |
+| **Anthropic skills / taste-skill / anti-slop UI / UX rules** | Explicit anti-pattern lists beat vague "make it modern" instructions | See §8 Anti-patterns we deliberately avoided |
+
+We did **not** import React Bits or any component library. The signature interactions were rebuilt in ~100 lines each with Motion and CSS so they match the brand and stay within a small JS budget.
+
+---
+
+## 3. Creative concept: "The Campaign Desk"
+
+Conbray is not an ad agency with a mood board; it is a small, direct team that matches real creators with real brands and runs the work. The site behaves like a **campaign desk**:
+
+- **Poster headlines** set the point of view.
+- **Case files** lay out the proof, with big verified numbers and labelled house commentary.
+- **Real creator stills** from Conbray's own Instagram collabs replace stock "influencer" imagery.
+- **Editorial colour blocks** (signal orange, blueprint cobalt, black ink) separate chapters, the way a magazine uses full-bleed colour pages.
+
+### The central metaphor: "Make it click"
+
+"Creators × Brands. We make it click." is not just a tagline; it's the interface.
+
+- The hero pairs real creators with the brands they posted for.
+- A large orange **CLICK** disc cycles four verified pairings (Rachana Bijlani × MuscleBlaze, Vashu Jain × HyugaLife, Hardik Arora × HyugaLife, Lucky Flexx × HK Vitals). Each press fires a 14-piece spark burst and swaps the front card and ticket.
+- The idea repeats quietly: the `×` sits in the wordmark, the section headlines use "×"/dots, and the footer ends on the same promise.
+
+### Voice
+
+Confident, plain-spoken, culturally fluent, no fluff. Short declaratives do the work:
+
+- "Proof, not promises."
+- "Four ways in. No hand-offs."
+- "Six verticals. Deep, not wide."
+- "Direct by design."
+- "Brief in. Report out."
+- "Creator? We should talk."
+
+No "elevate", "unlock", "seamless", "leverage", "empower", "game-changer", "storytelling", or fake thought-leadership. No exclamation marks, no em dashes, no invented claims.
+
+---
+
+## 4. Visual system
+
+### 4.1 Colour tokens (contrast-checked)
+
+| Token | Hex | Role | Contrast notes |
+|---|---|---|---|
+| `--paper` | `#F3EFE6` | Primary canvas (evolves the old cream) | Ink on paper = 16.5:1 |
+| `--paper-soft` | `#FAF7F1` | Cards, forms, quote surfaces | Ink on paper-soft > 17:1 |
+| `--paper-deep` | `#E8E2D5` | Placeholder blocks, subtle depth | Used sparingly |
+| `--ink` | `#111110` | Text, dark chapters, marquee band | Preferred over pure black |
+| `--ink-muted` | `#5A5650` | Secondary text and placeholders | 6.35:1 on paper |
+| `--signal` | `#FC471A` | Brand heat: hero word, CTA hover, Why chapter, CLICK disc | Ink on signal = 5.45:1; signal on paper = 3.02:1 (large display only) |
+| `--signal-deep` | `#C9340D` | Small orange text and focus ring on paper | 4.6:1 on paper |
+| `--cobalt` | `#2743FF` | Creator chapter, Flipkart card | Paper on cobalt = 5.49:1 |
+| `--gold` | `#FFC53D` | Accent on dark/blue surfaces | 11.97:1 on ink; 3.99:1 on cobalt (large text/borders only) |
+| `--green` | `#0F7A5A` | Mosaic case accent | Paper on green = 4.63:1 |
+| Case accents | `#F47B20`, `#0F7A5A`, `#2452D9`, `#F2B800` | Brand-adjacent case hero backgrounds | Body copy switches to ink on orange/yellow and full paper on green/blue |
+
+**Rules enforced after audit:** no small text below `ink/65` on paper or below `paper/65` on ink; full paper on cobalt/green/blue; full ink on signal; placeholders use `--ink-muted`; focus rings use `--signal-deep` (#C9340D).
+
+### 4.2 Typography
+
+| Role | Family | Usage |
+|---|---|---|
+| Display / headings | **Bricolage Grotesque** (variable, 200–800) | Uppercase, weight 800, tracking −0.045 to −0.07em, leading 0.86–0.95. Expressive, contemporary, and less templated than Anton/Inter |
+| Reading / UI | **Manrope** (variable) | Body, buttons, forms, nav; 400–800 weights |
+| Labels / indices | **DM Mono** | Uppercase micro-labels, numbers, code-like metadata |
+
+All three are loaded through `next/font/google` (self-hosted, swapped, zero layout shift from external font CSS). The original Anton block-capital energy is preserved in the **wordmark** (custom HTML/CSS lockup), not applied to every heading.
+
+### 4.3 Shape & material rules
+
+- **Media & panels:** 24–28 px radius; photo cards 20 px.
+- **Buttons & tags:** full pill.
+- **Inputs:** 12 px radius.
+- **Everything else:** flat, square, and print-like.
+- **Depth:** warm-tinted soft shadows on raised surfaces; 1 px ink hairlines for editorial divisions; no glassmorphism, no gradient text, no neon glows.
+- **Texture:** fixed 4.5% film grain overlay (non-interactive, GPU-light) + subtle CSS grid paper behind the hero. No background blobs.
+
+### 4.4 Wordmark
+
+The original raster logo placed a charcoal `CONBRAY` over orange blocks at the head and tail. We rebuilt that lockup as responsive type:
+
+**`[CO]` `NB` `R` `[AY]`** with orange blocks and an optional `CREATORS × BRANDS` tag. It stays crisp at 18 px in the header, works on paper and ink, and keeps the orange-block recognition of the original logo. The original 1600×1600 logo file remains in `public/images/site/conbray-logo.png` for structured data and legacy reference.
+
+### 4.5 Photography
+
+- **Real creator stills** from Conbray's five Instagram reels were captured, cropped, and stored locally (`public/images/reels/`). They are used in the hero match deck and the "Straight from the feed" rail.
+- **Editorial India-forward stock** from Pexels (free commercial licence; attribution appreciated) fills the verticals, services, creator CTA, and illustrative case visuals. See `research/assets-manifest.md` for every photographer and source URL.
+- Illustrative stock photos are never captioned or implied to be Conbray campaign outputs, clients, or creators. Real credit lines only appear on actual reel cards.
+
+---
+
+## 5. Page architecture
+
+Each section uses a different layout family so scrolling feels like turning pages, not scrolling a template.
+
+| # | Section | Job | Layout family | Signature detail |
+|---|---|---|---|---|
+| 1 | **Hero** | Stop the scroll; state the promise; make the concept interactive | Typographic poster + layered match deck | Click disc cycles 4 real creator × brand pairings; spark burst; live ticket; 2-line desktop headline / 4-line mobile stack |
+| 2 | **Proof band** | Back the promise with numbers and recognizable brands | 4-cell ruled stat bar + 4 logo tiles + typographic "Also in the mix" row | Count-up on 50+, 6, 100+ and 0 layers (SSR shows final values) |
+| 3 | **Work** | Show range across four real partnerships | 4 distinct case files: orange split dossier → ink/photo + cobalt block → full-width fitness strip | Each links to a full case-study page |
+| 4 | **Services** | Explain the offer and the no-hand-offs model | Sticky portrait visual + interactive ledger | Selecting a row swaps the visual and animated panel; mobile shows an inline image |
+| 5 | **Verticals** | Prove depth in six categories | Dark bento photo grid (6 cells: 6×2, 3×2, 3×1, 3×1, 4×1, 8×1) | Index chips, full-bleed crops, gradient scrims |
+| 6 | **Why Conbray** | Change the emotional temperature and state operating principles | Full-bleed signal orange spread + 3 staggered editorial columns | One black marquee band with six operating phrases |
+| 7 | **Process** | Reduce perceived risk | Ruled 4-step timeline with huge outlined numerals | Orange thread fills horizontally (desktop) / vertically (mobile) with scroll |
+| 8 | **On camera** | Provide social proof in the wild | Dark horizontal film-strip rail of 5 real reel stills | Native scroll-snap, prev/next buttons, real captions and handles, opens Instagram |
+| 9 | **Creators** | Convert creator audience | Blueprint cobalt split: manifesto + checklist, tilted ring-light portrait | Gold offset frame + "No follower obsession" sticker; external Google Form |
+| 10 | **Contact** | Convert brand audience | Big headline + direct contact rail + tactile brief sheet | Full validation, focus management, two-step mailto handoff, copy/edit/direct fallbacks |
+| — | **Footer** | Close with confidence | Client-style link block + giant cropped watermark | Oversized CONBRAY typographic bleed, "Back to top", brand-ownership line |
+
+### Supporting routes
+
+- `/work/hyugalife`, `/work/mosaic-wellness`, `/work/flipkart`, `/work/muscleblaze` — statically generated case files with brand-coloured heroes, numbers band, brief/actions/proof, "Conbray on the work" house line, next-case CTA, and the HyugaLife testimonial player on the HyugaLife page.
+- `/privacy`, `/terms` — migrated legal pages with a sticky table of contents and readable measure. Privacy wording was updated to reflect the mailto brief builder, self-hosted fonts, click-to-load Drive embed, and static reel previews.
+- Custom 404 — "Lost in the feed."
+
+---
+
+## 6. Motion & interaction philosophy
+
+Motion is authored in four tiers:
+
+1. **Load choreography (once):** headline lines rise behind masks, sub/CTAs fade up, match deck settles in. 0.8–1.0 s total, expo easing.
+2. **Signature interaction:** the CLICK disc. A real `<button>` with a visible focus ring, tooltip-like ring copy, and `aria-live` announcement. Reduced motion keeps the state change but disables the particle burst and spring.
+3. **Narrative scroll:** count-up stats, reveal-on-enter sections, process thread, marquee. Everything is transform/opacity only. The marquee pauses on hover/focus and wraps statically under reduced motion.
+4. **Micro-feedback:** underlines, arrow shifts, button press, image zooms, card elevation, accordion height. 150–300 ms, all interruptible.
+
+**Reduced motion:** `prefers-reduced-motion: reduce` removes CSS animation, disables spark bursts and springy card swaps, sets the process line to complete, and turns the marquee into wrapped static content. Motion hooks (`useReducedMotion`) handle JS-driven pieces.
+
+---
+
+## 7. Content integrity & conversion design
+
+### Verified facts only
+
+Every public number, brand name, and claim traces to the source site:
+
+- 50+ brands worked with; 6 verticals; no layers between brief and execution.
+- HyugaLife: 100+ creators managed, ongoing six-month partnership, referral to another brand, client testimonial video.
+- Mosaic Wellness: multi-creator campaign for its GLP-1 weight-loss line; credibility and careful messaging matter more than reach.
+- Flipkart: ongoing, long-term partnership helping build out its live-commerce program; still hands-on today.
+- MuscleBlaze: contribution via a partner agency, outreach and execution across 15+ fitness micro-creators (disclosure repeated on cards and page).
+- "Also in the mix": HealthKart, Alpino, Pintola, Rareism, Bear House, Purple, Brillare, + more, explicitly qualified as consults, one-off collabs, and conversations in motion.
+- Creator recruitment: five verticals (fitness, beauty, lifestyle, D2C, finance), paid campaigns, long-term partnerships, no spam/random DMs, no follower minimum obsession.
+- Contact: `connect@conbray-net.com`, `+91 74280 64683`, four budget bands, seven category options, one-business-day reply promise.
+
+### Deliberate guardrails
+
+- **No Dr. Abhinav × Mosaic attribution.** His GLP-1 reel is credited as a health explainer; only the two HyugaLife reels sit with HyugaLife, and Rachana × MuscleBlaze / Lucky Flexx × HK Vitals are labelled as creator posts.
+- **No "coming soon".** Dropped the old placeholder line.
+- **No fabricated quotes.** HyugaLife has a video testimonial, not a written quote; house pull-lines are labelled "Conbray on the work" and never shown as client quotes.
+- **No fake social proof.** No invented logos, awards, team, founding year, addresses, social handles, or campaign metrics.
+- **"Referred us to another brand"** stays unnamed.
+- **Flipkart** is never said to be built "from the ground up".
+
+### Contact form without a backend
+
+A static Vercel deploy cannot send email without a third-party key, so the form is an honest, fully working **brief builder**:
+
+1. Inline validation (field-level errors, `aria-invalid`, `aria-describedby`, focus to first error).
+2. On valid submit, composes a complete email (name, brand, email, phone, budget, category, message) and swaps to a "One last step: hit send." panel.
+3. Auto-opens the visitor's mail app via `mailto:`; the panel stays with **Open email draft**, **Copy brief**, **Edit brief**, and direct email/phone links as fallbacks.
+4. Scrolls/focuses the confirmation panel for keyboard and screen-reader users.
+5. Budget and category stay optional, matching the source form; phone optional. Name, brand, work email, and message are required.
+
+If Conbray later wants server-side delivery, wire the submit handler to a form endpoint or Vercel Function and replace the success state with a "Brief received" state; the current UI already has full validation and error handling to build on.
+
+---
+
+## 8. Anti-patterns we deliberately avoided
+
+- AI purple/blue mesh gradients, glassmorphism cards, neon glows, gradient headline text.
+- Three equal feature cards in a row.
+- Repeated left-image/right-text zig-zags.
+- Endless marquees or multiple scroll-jacking sequences.
+- Custom cursors, fake terminal windows, fake dashboards, fake Lottie styling.
+- Inter as default; Anton on every heading.
+- Emoji as icons (Phosphor icon family used throughout).
+- Pure `#000` / `#fff`; low-contrast gray-on-cream labels.
+- 6-line testimonials, invented ratings, "Trusted by" claim inflation.
+- Placeholder forms, dead buttons, "coming soon" copy.
+- Page-load iframes, autoplay video/audio, unlabelled icon-only controls, hidden focus rings.
+
+---
+
+## 9. Accessibility & performance
+
+- Semantic landmarks (`header`, `nav`, `main`, `section` + labelled headings, `footer`), logical heading order, skip link.
+- Keyboard-operable menu (Escape closes, body scroll locks), service ledger buttons with `aria-expanded` + `aria-controls`, hero button with `aria-live` announcement, reels rail labelled region + buttons, visible focus rings on all interactive elements.
+- WCAG AA contrast pass on every text/background token combination used, including placeholders and muted labels (see §4.1).
+- `prefers-reduced-motion` supported for CSS + Motion.
+- Images served via `next/image` (AVIF/WebP, responsive `sizes`), LCP image prioritised, all below-fold images lazy.
+- No third-party scripts, no analytics/cookies, no fonts fetched from Google at runtime.
+- Reels are static images; the Drive testimonial iframe loads only on click.
+- Static generation for all routes; sitemap, robots, JSON-LD, Open Graph, Twitter card, canonical URLs.
+
+### QA results (local production build, Lighthouse mobile defaults)
+
+| Page | Performance | Accessibility | Best Practices | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| `/` | 100 | 100 | 100 | 100 | 0.9 s | 0 | 60 ms |
+| `/work/mosaic-wellness` | 100 | 100 | 100 | 100 | 1.8 s | 0 | 30 ms |
+
+- TypeScript `tsc --noEmit`: clean.
+- `next build`: all 11 routes generated statically; four case pages via `generateStaticParams`.
+- Manual interaction checks: hero CLICK cycles all four pairings and updates the live region; services ledger switches active panel + visual; reels rail buttons scroll and cards link correctly; contact form validates empty/invalid states, focuses the first invalid field, builds a complete mailto draft, copies the brief, returns to edit mode with values preserved, and centres/focuses the confirmation panel; mobile menu opens, locks scroll, closes on Escape and link click; testimonial facade swaps in the Drive iframe only after click.
+- Responsive checks: no horizontal overflow at 1440, 1024, 768 or 390 px on home and case pages.
+
+---
+
+## 10. Open items for Conbray (not blockers)
+
+1. **Domain consolidation:** the live site is on `conbray.com`, while the email is still `connect@conbray-net.com` and the old canonical/sitemap pointed at `conbray-net.com` (currently a "Coming Soon" page). This build uses `NEXT_PUBLIC_SITE_URL` defaulting to `https://conbray.com` and preserves the working email. Decide the primary domain and 301 the other.
+2. **Form delivery:** confirm whether `connect@conbray-net.com` is the right inbox and whether to wire a server endpoint (Formspree/Resend/Vercel Function) instead of the mailto handoff.
+3. **Testimonial:** content research suggests the HyugaLife speaker may be Gaurav Ojha and the video references quick delivery across Tier 2 and Tier 3 cities. Speaker name, title, written quotes, captions and a compressed web-hosted version need client confirmation before adding. Current page keeps the original neutral framing and Google Drive source.
+4. **Reel attribution & rights:** confirm all five Instagram collabs should remain public and whether the GLP-1 / HK Vitals posts belong on the homepage rail long-term. Confirm usage rights for each.
+5. **50+ brands claim:** only eleven brands are named on the page; keep or soften "50+" depending on how Conbray wants to substantiate it.
+6. **Creator Google Form:** its live title is "Being a Conbray creator is soo cool :)" with no description. Update the form fields/copy and share the new link if changed.
+7. **Case-study visuals:** illustrative Pexels photos are used for Mosaic, Flipkart, and MuscleBlaze cards until approved campaign stills are supplied. Swap in real campaign assets when available.
+8. **Logo files for "Also in the mix" brands:** currently shown as typographic names, which is honest; official SVG logos can be added if permission is confirmed.
+
+---
+
+## 11. Research & working documents
+
+- [`research/content-audit.md`](../research/content-audit.md) — full crawl, facts ledger, typos/contradictions, guardrails.
+- [`research/copy-deck.md`](../research/copy-deck.md) — final copy bank, case study copy, form/SEO metadata, guardrails.
+- [`research/design-references.md`](../research/design-references.md) — synthesis of the two X threads and the "Culture Desk" direction study.
+- [`research/ux-motion-blueprint.md`](../research/ux-motion-blueprint.md) — IA, motion, conversion, accessibility teardown.
+- [`research/interaction-lab.md`](../research/interaction-lab.md) — signature interaction specs and reduced-motion fallbacks.
+- [`research/assets-manifest.md`](../research/assets-manifest.md) — 18 Pexels photos, photographers, URLs, licence and reuse notes.
