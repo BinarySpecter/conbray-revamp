@@ -47,7 +47,7 @@ All six videos are self-hosted, web-optimised H.264/AAC MP4s:
 
 LCP 0.9 s, CLS 0, TBT 40–70 ms. No horizontal overflow at 1440 / 1024 / 768 / 390 px. All six self-hosted videos were played and verified in a real browser (readyState 4, audio included, one reel at a time).
 
-**Mobile scroll stability:** no section is hidden behind a scroll-triggered reveal or count-up. Every section and every stat is present and visible in the server-rendered HTML; proof-band numbers are static and the four brand logos are eager-loaded. The hero uses `100svh` (not `100dvh`) so mobile browser-bar show/hide does not resize and shift the page. Simulated mobile smooth scroll to the proof band recorded **0 layout shifts** and a stable scroll position.
+**Mobile scroll stability:** no section is hidden behind a scroll-triggered reveal. Every section is present and visible in the server-rendered HTML, and the four brand logos are eager-loaded. The proof-band numbers keep their count-up animation, but it runs **in place, once**, when the stats enter view: sections never go blank, numbers never reset when scrolling back, updates bypass React re-renders, and screen readers get the final value immediately. The hero uses `100svh` (not `100dvh`) so mobile browser-bar show/hide does not resize and shift the page. Simulated mobile smooth scroll to the proof band recorded **0 layout shifts** and a stable scroll position.
 
 ---
 
