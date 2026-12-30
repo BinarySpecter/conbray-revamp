@@ -263,6 +263,7 @@ If Conbray later wants server-side delivery, wire the submit handler to a form e
 - Video checks: all five reels played through to `readyState=4` in-browser; playing a new reel pauses the previous one; clicking the first card's "Watch on Instagram" opened `https://www.instagram.com/reel/Daw4UEapNFK/` in a new tab; the HyugaLife testimonial played on both homepage and case page (`paused=false`, 54.7 s duration).
 - Navigation checks: hero "See the work" and header "Work" both land at 88 px from the viewport top, including when `#work` is already in the URL; mobile menu closes and scrolls; Start a campaign reaches the contact section.
 - Hero playback check (desktop + 390px mobile): pressing **Play reel** played the active creator reel inline (`paused=false`, readyState 4, native controls, 59.1 s Rachana video). Pressing **CLICK** while playing paused the video and advanced to Vashu Jain; pressing the **Up next** card advanced to Hardik Arora; pressing **Play reel** on the new card played Hardik's 63.6 s video.
+- Scroll-aware pause check: playing the hero reel, scrolling to 1500px (hero out of view) paused it at 1.8 s, restored the Play reel overlay, and resuming from the top continued from 1.8 s; a playing reel card and the testimonial film also paused and restored their play buttons when scrolled out of view. Each uses a lightweight IntersectionObserver (`threshold: 0`).
 
 ---
 

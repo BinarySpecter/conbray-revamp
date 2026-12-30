@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -13,8 +13,29 @@ import { REELS, type Reel } from "@/lib/content";
 import { Reveal } from "@/components/reveal";
 
 function ReelCard({ reel, index }: { reel: Reel; index: number }) {
+  const cardRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
+
+  // Stop audio and return to the poster when the card leaves the viewport.
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) {
+          const video = videoRef.current;
+          if (video && !video.paused) video.pause();
+          setPlaying(false);
+        }
+      },
+      { threshold: 0 }
+    );
+
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, []);
 
   const handlePlay = () => {
     const video = videoRef.current;
@@ -33,6 +54,7 @@ function ReelCard({ reel, index }: { reel: Reel; index: number }) {
 
   return (
     <article
+      ref={cardRef}
       data-reel-card
       className="group relative aspect-[9/16] w-[76vw] max-w-[300px] shrink-0 snap-start overflow-hidden rounded-[24px] bg-ink-soft sm:w-[280px] lg:w-[286px] xl:w-[300px]"
     >

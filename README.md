@@ -37,6 +37,7 @@ All six videos are self-hosted, web-optimised H.264/AAC MP4s:
 - **HyugaLife client testimonial** (`public/videos/hyugalife-testimonial.mp4`, 5.1 MB, 54.7 s, 720×1280) — original Google Drive master downloaded, transcoded with ffmpeg (`+faststart`, CRF 26), poster extracted at 00:06, played through a native `<video>` element with a custom play facade.
 - **Five creator reels** (`public/videos/reels/*.mp4`, 47 MB total, 720×1280, CRF 28) — downloaded from the five public Instagram reels on the original Conbray site with `yt-dlp` and transcoded locally. Reels use `preload="none"`, so nothing downloads until a visitor presses Play; `Watch on Instagram` on each card opens its exact source reel in a new tab.
 - **Hero creator cards are playable too:** press **Play reel** on the front match card to play that creator's actual video inline with sound and native controls. The **Up next** card brings the next match forward; the orange **CLICK** disc cycles matches and automatically pauses the current video.
+- **Scroll-aware auto-pause:** every video (hero card, each reel card, and the HyugaLife testimonial) pauses as soon as its section or card leaves the viewport, so audio never keeps playing from a previous section. Returning to it shows the poster/play button again; pressing Play resumes where it left off.
 - The Google Drive embed is no longer used. No YouTube/Instagram iframe can fail to load.
 
 **Lighthouse (mobile, local production build):**

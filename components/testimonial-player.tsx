@@ -1,12 +1,33 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Play } from "@phosphor-icons/react";
 import { TESTIMONIAL } from "@/lib/content";
 
 export function TestimonialPlayer() {
+  const wrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
+
+  // Stop the film when the visitor scrolls it out of view.
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    if (!wrap) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) {
+          const video = videoRef.current;
+          if (video && !video.paused) video.pause();
+          setStarted(false);
+        }
+      },
+      { threshold: 0 }
+    );
+
+    observer.observe(wrap);
+    return () => observer.disconnect();
+  }, []);
 
   const handlePlay = () => {
     const video = videoRef.current;
@@ -19,7 +40,7 @@ export function TestimonialPlayer() {
   };
 
   return (
-    <div className="w-full">
+    <div ref={wrapRef} className="w-full">
       <div className="relative mx-auto w-full max-w-[350px] lg:ml-auto lg:mr-0">
         <div
           aria-hidden="true"

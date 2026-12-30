@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowDown, ArrowUpRight, CursorClick, Play } from "@phosphor-icons/react";
@@ -45,8 +45,29 @@ export function Hero() {
   const [index, setIndex] = useState(0);
   const [burst, setBurst] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const reduce = useReducedMotion();
+
+  // Stop the hero reel as soon as the visitor scrolls past the first section.
+  useEffect(() => {
+    const section = heroRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) {
+          const video = videoRef.current;
+          if (video && !video.paused) video.pause();
+          setPlaying(false);
+        }
+      },
+      { threshold: 0 }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   const current = HERO_MATCHES[index];
   const next = HERO_MATCHES[(index + 1) % HERO_MATCHES.length];
@@ -69,7 +90,7 @@ export function Hero() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-paper" aria-labelledby="hero-heading">
+    <section ref={heroRef} className="relative overflow-hidden bg-paper" aria-labelledby="hero-heading">
       <div
         aria-hidden="true"
         className="hero-grid-lines pointer-events-none absolute inset-0"
