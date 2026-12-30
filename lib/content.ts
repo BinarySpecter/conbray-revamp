@@ -471,6 +471,8 @@ export type HeroMatch = {
   category: string;
   line: string;
   image: string;
+  video: string;
+  url: string;
   alt: string;
   position?: string;
 };
@@ -483,6 +485,8 @@ export const HERO_MATCHES: HeroMatch[] = [
     category: "Fitness",
     line: "My schedule is unpredictable, but my meals don't have to be.",
     image: "/images/reels/rachana-muscleblaze.jpg",
+    video: "/videos/reels/rachana-muscleblaze.mp4",
+    url: "https://www.instagram.com/reel/Daw4UEapNFK/",
     alt: "Rachana Bijlani holding a MuscleBlaze cup in a creator reel.",
     position: "50% 30%",
   },
@@ -493,6 +497,8 @@ export const HERO_MATCHES: HeroMatch[] = [
     category: "Wellness",
     line: "App that brings health to life.",
     image: "/images/reels/vashu-hyugalife.jpg",
+    video: "/videos/reels/vashu-hyugalife.mp4",
+    url: "https://www.instagram.com/reel/Dbvvk-XCyKx/",
     alt: "Vashu Jain standing in a gym in a HyugaLife creator reel.",
     position: "50% 25%",
   },
@@ -503,6 +509,8 @@ export const HERO_MATCHES: HeroMatch[] = [
     category: "Wellness",
     line: "Use HARDIK10 on @thehyugalife to get extra 10% off.",
     image: "/images/reels/hardik-hyugalife.jpg",
+    video: "/videos/reels/hardik-hyugalife.mp4",
+    url: "https://www.instagram.com/reel/Dd32RKdyREJ/",
     alt: "Hardik Arora sitting at home in a HyugaLife creator reel.",
     position: "50% 25%",
   },
@@ -513,6 +521,8 @@ export const HERO_MATCHES: HeroMatch[] = [
     category: "Recovery",
     line: "Best supplement for recovery.",
     image: "/images/reels/luckyflexx-recovery.jpg",
+    video: "/videos/reels/luckyflexx-recovery.mp4",
+    url: "https://www.instagram.com/reel/DUVphIrDFtP/",
     alt: "Creator luckyflexx holding a supplement capsule, still from an HK Vitals Instagram reel.",
     position: "50% 25%",
   },

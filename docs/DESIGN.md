@@ -145,7 +145,7 @@ Each section uses a different layout family so scrolling feels like turning page
 
 | # | Section | Job | Layout family | Signature detail |
 |---|---|---|---|---|
-| 1 | **Hero** | Stop the scroll; state the promise; make the concept interactive | Typographic poster + layered match deck | Click disc cycles 4 real creator × brand pairings; spark burst; live ticket; 2-line desktop headline / 4-line mobile stack |
+| 1 | **Hero** | Stop the scroll; state the promise; make the concept interactive | Typographic poster + layered match deck | Front card plays the active creator's real reel inline (**Play reel**, sound, native controls); "Up next" card advances; CLICK disc cycles 4 verified pairings, pauses any playing video, fires spark burst; live ticket; 2-line desktop headline / 4-line mobile stack |
 | 2 | **Proof band** | Back the promise with numbers and recognizable brands | 4-cell ruled stat bar + 4 logo tiles + typographic "Also in the mix" row | Count-up on 50+, 6, 100+ and 0 layers (SSR shows final values) |
 | 3 | **Work** | Show range across four real partnerships | 4 distinct case files: orange split dossier → ink/photo + cobalt block → full-width fitness strip | Each links to a full case-study page |
 | 4 | **Client testimonial** | Provide human proof from a real client; let visitors hear HyugaLife in their own words | Dark full-bleed cinema band: huge headline + key points on the left, tall portrait film on the right | Self-hosted 0:55 HyugaLife film with native **Play client testimonial** facade, sound, controls and fallback file link; "In this video" paraphrased highlights; gold offset frame |
@@ -245,7 +245,7 @@ If Conbray later wants server-side delivery, wire the submit handler to a form e
 - `prefers-reduced-motion` supported for CSS + Motion.
 - Images served via `next/image` (AVIF/WebP, responsive `sizes`), LCP image prioritised, all below-fold images lazy.
 - No third-party scripts, no analytics/cookies, no fonts fetched from Google at runtime.
-- All video is self-hosted H.264/AAC MP4 with `+faststart`. Testimonial uses `preload="metadata"` + poster; reels use `preload="none"` + poster, so no video bytes download until Play. No third-party iframe is loaded on page load. The testimonial includes a plain fallback file link and a paraphrased "In this video" summary for visitors who cannot or do not want to play audio.
+- All video is self-hosted H.264/AAC MP4 with `+faststart`. Testimonial uses `preload="metadata"` + poster; reels and hero match cards use `preload="none"` + poster, so no video bytes download until Play. No third-party iframe is loaded on page load. The testimonial includes a plain fallback file link and a paraphrased "In this video" summary for visitors who cannot or do not want to play audio.
 - Static generation for all routes; sitemap, robots, JSON-LD, Open Graph, Twitter card, canonical URLs.
 - **Mobile scroll stability:** scroll-triggered opacity/translate reveals were removed, so fast momentum scrolling never lands on blank blocks. All sections and brand logos are server-rendered and the four proof logos are eager-loaded. Count-up numbers were restored in a safe form: the final number is in the SSR HTML, and when the stats first enter view the visible number counts from 0 to its final value in place, once, by writing directly to the DOM node (no React re-renders, stable sr-only label, respects reduced motion, never resets on scroll-back). The hero and 404 use `100svh` instead of `100dvh`, preventing mobile browser-bar resize from reflowing the hero and shifting scroll position below it. Process-line progress remains a transform-only scroll effect. Verified at 390×844: all four logos load before scroll; smooth-scroll to the proof band counts 0→final with zero layout shifts and a stable scrollY.
 
@@ -262,6 +262,7 @@ If Conbray later wants server-side delivery, wire the submit handler to a form e
 - Responsive checks: no horizontal overflow at 1440, 1024, 768 or 390 px on home and case pages; all visible images load (0 broken).
 - Video checks: all five reels played through to `readyState=4` in-browser; playing a new reel pauses the previous one; clicking the first card's "Watch on Instagram" opened `https://www.instagram.com/reel/Daw4UEapNFK/` in a new tab; the HyugaLife testimonial played on both homepage and case page (`paused=false`, 54.7 s duration).
 - Navigation checks: hero "See the work" and header "Work" both land at 88 px from the viewport top, including when `#work` is already in the URL; mobile menu closes and scrolls; Start a campaign reaches the contact section.
+- Hero playback check (desktop + 390px mobile): pressing **Play reel** played the active creator reel inline (`paused=false`, readyState 4, native controls, 59.1 s Rachana video). Pressing **CLICK** while playing paused the video and advanced to Vashu Jain; pressing the **Up next** card advanced to Hardik Arora; pressing **Play reel** on the new card played Hardik's 63.6 s video.
 
 ---
 
