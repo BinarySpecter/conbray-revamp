@@ -10,12 +10,15 @@ type CountUpProps = {
   className?: string;
 };
 
+const format = (value: number) => Math.round(value).toLocaleString("en-US");
+
 /**
  * Count-up animation that never hides the section or resets on re-entry.
  *
  * - Server-rendered HTML already contains the final number (no blank/zero flash before JS).
  * - When the stat first scrolls into view, the visible number counts from 0 to its final
  *   value in place. The DOM node is updated directly, so React does not re-render per frame.
+ * - A fixed-width grid slot reserves the final digit width, so counting causes no layout shift.
  * - Screen readers get the final value immediately via a stable sr-only label.
  * - Runs once, respects prefers-reduced-motion, and leaves the final number in place.
  */
@@ -43,10 +46,10 @@ export function CountUp({ value, suffix = "", duration = 1.35, className = "" }:
       duration,
       ease: [0.16, 1, 0.3, 1],
       onUpdate: (latest) => {
-        el.textContent = String(Math.round(latest));
+        el.textContent = format(latest);
       },
       onComplete: () => {
-        el.textContent = String(value);
+        el.textContent = format(value);
       },
     });
 
@@ -56,15 +59,15 @@ export function CountUp({ value, suffix = "", duration = 1.35, className = "" }:
   return (
     <span ref={wrapRef} className={className}>
       <span className="sr-only">
-        {value}
+        {format(value)}
         {suffix}
       </span>
       <span aria-hidden="true">
         <span className="inline-grid tabular-nums align-bottom">
           <span ref={numberRef} className="col-start-1 row-start-1 text-right">
-            {value}
+            {format(value)}
           </span>
-          <span className="invisible col-start-1 row-start-1">{value}</span>
+          <span className="invisible col-start-1 row-start-1">{format(value)}</span>
         </span>
         {suffix}
       </span>

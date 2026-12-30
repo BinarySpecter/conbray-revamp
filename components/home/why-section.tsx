@@ -2,10 +2,10 @@ import { PRINCIPLES } from "@/lib/content";
 import { Reveal } from "@/components/reveal";
 
 const MARQUEE_ITEMS = [
-  "No telephone game",
-  "Vetted creators",
-  "Zero hand-offs",
-  "Straight to execution",
+  "1,000+ vetted creators",
+  "Deadlines mean deadlines",
+  "We show up",
+  "Direct to the team",
   "Six verticals",
   "Brief to report",
 ];
@@ -26,11 +26,11 @@ export function WhySection() {
       <div className="container-x relative pb-16 pt-[clamp(4.75rem,8.5vw,8.5rem)] md:pb-20">
         <Reveal className="max-w-[58rem]">
           <h2 id="why-heading" className="section-title">
-            Direct by design.
+            Why Conbray?
           </h2>
-          <p className="mt-5 max-w-[42rem] text-pretty text-[1.05rem] font-medium leading-relaxed text-ink md:text-[1.16rem]">
-            Most agencies buffer you from the actual work with layers of account managers. We
-            don&apos;t. Your brief goes straight to whoever is running the campaign.
+          <p className="mt-5 max-w-[46rem] text-pretty text-[1.05rem] font-medium leading-relaxed text-ink md:text-[1.16rem]">
+            Here is what our team actually does differently. No layers between your brief and the
+            people running the campaign.
           </p>
         </Reveal>
 

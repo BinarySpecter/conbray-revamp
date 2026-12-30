@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Check } from "@phosphor-icons/react/dist/ssr";
+import { ArrowLeft, ArrowUpRight, Check, Heart } from "@phosphor-icons/react/dist/ssr";
 import { CASES, SITE, getCase } from "@/lib/content";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -16,9 +16,14 @@ type CasePageProps = {
 
 const CASE_SEO: Record<string, { title: string; description: string }> = {
   hyugalife: {
-    title: "HyugaLife Creator Program Case Study | Conbray",
+    title: "HyugaLife Creator Partnership Case Study | Conbray",
     description:
-      "How Conbray built HyugaLife's creator program from the ground up, with a roster that grew to 100+ creators over an ongoing six-month partnership.",
+      "How Conbray built a long-term creator partnership with HyugaLife: 500+ creators gone live over 12+ months of sourcing, execution and programme management.",
+  },
+  gritzo: {
+    title: "Gritzo Regional Campaign Case Study | Conbray",
+    description:
+      "How Conbray delivered a regional creator campaign across Gujarat for Gritzo: 30+ creators live at ₹0.20 cost per view in two weeks.",
   },
   "mosaic-wellness": {
     title: "Mosaic Wellness GLP-1 Creator Campaign | Conbray",
@@ -28,7 +33,7 @@ const CASE_SEO: Record<string, { title: string; description: string }> = {
   flipkart: {
     title: "Flipkart Live Commerce Case Study | Conbray",
     description:
-      "Conbray partnered with Flipkart to help build its live-commerce program, an ongoing, long-term collaboration that's still hands-on today.",
+      "Conbray helped build Flipkart's live creator programme, bringing 100+ creators live on the Flipkart app. Ongoing, long-term and still hands-on today.",
   },
   muscleblaze: {
     title: "MuscleBlaze Micro-Creator Campaign | Conbray",
@@ -38,9 +43,10 @@ const CASE_SEO: Record<string, { title: string; description: string }> = {
 };
 
 const PULL_LINES: Record<string, string> = {
-  hyugalife: "Built from zero. Still running at six months.",
+  hyugalife: "Built campaign by campaign. 500+ creators gone live.",
+  gritzo: "Delivered on time. Now moving into larger campaigns.",
   "mosaic-wellness": "Careful beats loud.",
-  flipkart: "Still in the room.",
+  flipkart: "Still in the room. 100+ creators went live.",
   muscleblaze: "A partner brought us in. Outreach and execution were ours.",
 };
 
@@ -273,6 +279,19 @@ export default async function CasePage({ params }: CasePageProps) {
                     </p>
                     {item.note ? (
                       <p className="mt-3 text-[0.92rem] leading-relaxed text-ink/60">{item.note}</p>
+                    ) : null}
+                    {item.clientMessage ? (
+                      <figure className="mt-6 rounded-[18px] border border-ink/12 bg-paper p-4 sm:p-5">
+                        <blockquote className="font-display text-[clamp(1.35rem,2.2vw,1.85rem)] font-extrabold uppercase leading-[1.02] tracking-[-0.035em] text-ink">
+                          &ldquo;{item.clientMessage.text}.&rdquo;
+                        </blockquote>
+                        <figcaption className="mt-3 flex items-center justify-between gap-3 border-t border-ink/10 pt-3">
+                          <span className="font-mono text-[0.62rem] uppercase tracking-[0.13em] text-ink/65">
+                            {item.clientMessage.meta}
+                          </span>
+                          <Heart size={16} weight="fill" aria-hidden="true" className="text-signal" />
+                        </figcaption>
+                      </figure>
                     ) : null}
                   </div>
                 </div>

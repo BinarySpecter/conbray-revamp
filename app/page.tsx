@@ -29,14 +29,15 @@ const jsonLd = {
       name: "Conbray",
       url: SITE.url,
       description:
-        "Conbray is an India-based influencer marketing agency connecting brands with a vetted network of creators across fitness, beauty, lifestyle, D2C, finance and consumer tech.",
+        "Conbray is an India-based influencer marketing agency connecting brands with the right creators across influencer campaigns, creator programmes and live commerce. 1,000+ vetted creators.",
       slogan: "Creators × Brands. We make it click.",
       email: SITE.email,
       telephone: "+91-74280-64683",
       areaServed: { "@type": "Country", name: "India" },
-      logo: `${SITE.url}/images/site/conbray-logo.png`,
+      logo: `${SITE.url}/images/brand/conbray-logo.png`,
       image: `${SITE.url}/og.jpg`,
       knowsAbout: VERTICALS.map((vertical) => vertical.name),
+      serviceType: ["Influencer campaigns", "Creator programmes", "Live commerce"],
     },
     {
       "@type": "WebSite",

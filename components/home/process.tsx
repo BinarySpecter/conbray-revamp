@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
-import { PROCESS } from "@/lib/content";
+import { PROCESS, SERVICE_LINES } from "@/lib/content";
 import { Reveal } from "@/components/reveal";
 
 export function ProcessSection() {
@@ -21,9 +21,8 @@ export function ProcessSection() {
           <h2 id="process-heading" className="section-title">
             Brief in. <span className="text-signal">Report out.</span>
           </h2>
-          <p className="mt-5 max-w-[37rem] text-pretty text-[1.02rem] leading-relaxed text-ink/65 md:text-[1.1rem]">
-            Four steps, no mystery. You always know what is happening, who is doing it and what
-            lands next.
+          <p className="mt-5 max-w-[38rem] text-pretty text-[1.02rem] leading-relaxed text-ink/65 md:text-[1.1rem]">
+            One team owns the campaign from the first conversation to the final insights.
           </p>
         </Reveal>
 
@@ -72,10 +71,24 @@ export function ProcessSection() {
           </ol>
         </div>
 
-        <Reveal className="mt-12 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-ink/15 pt-6 text-[0.88rem] text-ink/65">
-          <span className="font-semibold text-ink">One team, same hands throughout.</span>
-          <span className="hidden size-1 rounded-full bg-signal sm:inline-block" aria-hidden="true" />
-          <span>No rotating cast. No game of telephone.</span>
+        <Reveal className="mt-12 flex flex-col gap-4 border-t border-ink/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            {SERVICE_LINES.map((line, index) => (
+              <span key={line} className="inline-flex items-center gap-2">
+                <span className="font-display text-[1.05rem] font-extrabold uppercase leading-none tracking-[-0.025em] text-ink">
+                  {line}
+                </span>
+                {index < SERVICE_LINES.length - 1 ? (
+                  <span className="text-signal-deep" aria-hidden="true">
+                    /
+                  </span>
+                ) : null}
+              </span>
+            ))}
+          </div>
+          <p className="text-[0.86rem] text-ink/65">
+            One team, from first conversation to final insights.
+          </p>
         </Reveal>
       </div>
     </section>

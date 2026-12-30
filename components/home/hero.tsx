@@ -141,8 +141,8 @@ export function Hero() {
           <div className="hero-fade flex flex-col justify-end lg:col-span-5 lg:h-full lg:pb-3">
             <div className="max-w-[27rem]">
               <p className="text-pretty text-[1.02rem] font-medium leading-[1.55] text-ink/75 md:text-[1.16rem]">
-                India&apos;s creator-led growth studio. Vetted creators, end-to-end campaigns,
-                zero agency layers.
+                Influencer marketing, built around the right creators. 1,000+ vetted creators,
+                campaigns run end to end.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7">
                 <HashLink href="/#contact" className="btn btn-primary">

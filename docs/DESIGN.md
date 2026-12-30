@@ -17,9 +17,9 @@ The 2025 site had good raw material and honest copy, but it read like a template
 | 11+ near-identical blocks, long scroll, repeated split headers | No rhythm or hierarchy; every section shouted at the same volume | 10 deliberate sections, each with its own layout family and a clear job in the story |
 | Anton headlines everywhere + cream/orange highlight bars | Read as "2024 Canva poster" rather than a contemporary studio | Bricolage Grotesque as an expressive display/body-adjacent voice; Manrope for reading; DM Mono for indices and labels |
 | Hero had no creator or campaign imagery above the fold | An influencer agency with no proof of creators in the first viewport | A real creator × brand match deck built from actual Conbray campaign reels |
-| Four identical zig-zag case blocks with logo endcaps | Work blurred together; stats weren't given room to land | Four distinct case treatments: an orange 100+ dossier, a photo/ink split, a cobalt editorial block, and a full-width fitness strip |
+| Four identical zig-zag case blocks with logo endcaps | Work blurred together; stats weren't given room to land | Five distinct case treatments: an orange 500+ HyugaLife dossier, an amber/ink Gritzo results card, a photo/ink split, a cobalt Flipkart block, and a full-width fitness strip |
 | Five Instagram iframes loading on page load | Slow, visually noisy, links to individual reels were hard to discover | Self-hosted, compressed MP4s: five real reels play inline with separate **Play** and **Watch on Instagram** actions per card; the HyugaLife testimonial plays in a native portrait `<video>` player |
-| "Coming soon" placeholder, generic 3-column "Why us" cards | Reduced credibility and looked unfinished | Removed "coming soon"; "Why Conbray" became a single orange typographic spread with three operating principles |
+| "Coming soon" placeholder, generic 3-column "Why us" cards | Reduced credibility and looked unfinished | Removed "coming soon"; "Why Conbray?" became a single orange typographic spread with the current deck's three principles: The Right Creators, Deadlines Mean Deadlines, We Show Up |
 | Contact form posted to a PHP script with no real error/success states | Opaque, untrustworthy | Validated two-step brief builder that opens a pre-filled email draft (and offers copy / edit / direct rails) |
 
 ---
@@ -37,13 +37,13 @@ The two X threads pointed to better inputs, not better decoration. We studied ev
 | **Huemint** (`huemint.com`) | Test colour in real compositions and check contrast before committing | Semantic palette: paper + ink as the base (roughly 80% of the page), signal orange for action/heat, cobalt for the creator chapter, gold only on dark/blue, green/blue/yellow only as brand-accurate case accents |
 | **Haikei** (`haikei.app`) | Backgrounds should be generated shapes with intent, not generic blobs | CSS grid-paper in the hero, concentric print rings, fixed film grain, halftone-free flat colour blocks |
 | **Land-book** (`land-book.com`) | Layout families must vary; typography carries hierarchy | Poster hero, editorial proof grid, asymmetric case files, sticky ledger, bento photo grid, colour-block manifesto, ruled process, film-strip rail |
-| **Regards Design footers** (`regards.design/footer-sections`) | The footer is a designed ending, not a sitemap afterthought | Input-meets-foreground footer: big email link, two compact link groups, an oversized cropped CONBRAY wordmark, quiet legal line, back-to-top |
+| **Regards Design footers** (`regards.design/footer-sections`) | The footer is a designed ending, not a sitemap afterthought | Input-meets-foreground footer: big email link, two compact link groups, the official Conbray lockup on a cream signature card, quiet legal line, back-to-top |
 
 ### From [@maxinspo — "AI slop got killed with these"](https://x.com/maxinspo/status/2137138320056476066)
 
 | Reference | What we took | How it shows up on Conbray |
 |---|---|---|
-| **Hallmark** (`Nutlope/hallmark`) | Brand pages need a distinct identity system, not a UI-kit look | Ownable block wordmark, orange/ink/paper/cobalt system, custom shapes and typographic rules |
+| **Hallmark** (`Nutlope/hallmark`) | Brand pages need a distinct identity system, not a UI-kit look | Ownable campaign-desk system anchored by the supplied Conbray lockup, orange/ink/paper/cobalt palette, custom shapes and typographic rules |
 | **Emil Kowalski's skills** (`emilkowalski/skills`) | Polish lives in timing, easing, and restraint | Short expo-out reveals, spring only where something physically changes (card swap), crisp 150–300 ms hover states |
 | **Impeccable** (`pbakaus/impeccable`) | Self-review against spacing, hierarchy, contrast, and overflow | Documented QA pass across 1440, 1024, 768, and 390 px; played-through form, accordion, menu, rail, and click interactions |
 | **Moodboard first** (`adeline-ai/moodboard-first`) | Lock references, palette, and type before writing components | Research, copy audit, asset manifest, and this document came before the final build |
@@ -91,9 +91,9 @@ No "elevate", "unlock", "seamless", "leverage", "empower", "game-changer", "stor
 
 | Token | Hex | Role | Contrast notes |
 |---|---|---|---|
-| `--paper` | `#F3EFE6` | Primary canvas (evolves the old cream) | Ink on paper = 16.5:1 |
-| `--paper-soft` | `#FAF7F1` | Cards, forms, quote surfaces | Ink on paper-soft > 17:1 |
-| `--paper-deep` | `#E8E2D5` | Placeholder blocks, subtle depth | Used sparingly |
+| `--paper` | `#EFEBDA` | Primary canvas; exact cream background of the supplied Conbray logo | Ink on paper ≈ 16:1; logo blends seamlessly |
+| `--paper-soft` | `#F8F5EC` | Cards, forms, quote surfaces | Ink on paper-soft > 16:1 |
+| `--paper-deep` | `#E3DDCB` | Placeholder blocks, subtle depth | Used sparingly |
 | `--ink` | `#111110` | Text, dark chapters, marquee band | Preferred over pure black |
 | `--ink-muted` | `#5A5650` | Secondary text and placeholders | 6.35:1 on paper |
 | `--signal` | `#FC471A` | Brand heat: hero word, CTA hover, Why chapter, CLICK disc | Ink on signal = 5.45:1; signal on paper = 3.02:1 (large display only) |
@@ -113,7 +113,7 @@ No "elevate", "unlock", "seamless", "leverage", "empower", "game-changer", "stor
 | Reading / UI | **Manrope** (variable) | Body, buttons, forms, nav; 400–800 weights |
 | Labels / indices | **DM Mono** | Uppercase micro-labels, numbers, code-like metadata |
 
-All three are loaded through `next/font/google` (self-hosted, swapped, zero layout shift from external font CSS). The original Anton block-capital energy is preserved in the **wordmark** (custom HTML/CSS lockup), not applied to every heading.
+All three are loaded through `next/font/google` (self-hosted, swapped, zero layout shift from external font CSS). The **brand lockup is never re-typeset**: it uses the official supplied artwork, so Bricolage is free to carry display hierarchy without imitating the logo.
 
 ### 4.3 Shape & material rules
 
@@ -124,11 +124,16 @@ All three are loaded through `next/font/google` (self-hosted, swapped, zero layo
 - **Depth:** warm-tinted soft shadows on raised surfaces; 1 px ink hairlines for editorial divisions; no glassmorphism, no gradient text, no neon glows.
 - **Texture:** fixed 4.5% film grain overlay (non-interactive, GPU-light) + subtle CSS grid paper behind the hero. No background blobs.
 
-### 4.4 Wordmark
+### 4.4 Brand logo
 
-The original raster logo placed a charcoal `CONBRAY` over orange blocks at the head and tail. We rebuilt that lockup as responsive type:
+The official Conbray lockup supplied by the client is used **as supplied**: cream background, charcoal `CONBRAY` wordmark, orange blocks behind `CO` and `AY`, and the orange `creators X brands` bar.
 
-**`[CO]` `NB` `R` `[AY]`** with orange blocks and an optional `CREATORS × BRANDS` tag. It stays crisp at 18 px in the header, works on paper and ink, and keeps the orange-block recognition of the original logo. The original 1600×1600 logo file remains in `public/images/site/conbray-logo.png` for structured data and legacy reference.
+- The supplied artwork was only trimmed of empty outer padding to create `public/images/brand/conbray-lockup.png` (1,371 × 624); the full 1,600 × 1,600 artwork is preserved at `public/images/brand/conbray-logo.png`. No colours, letters, spacing or elements were redrawn.
+- **Header:** official lockup at 48 px mobile / 58 px desktop, blending into the paper token `#EFEBDA` (matched to the logo cream).
+- **Footer:** the cream background is part of the supplied logo, so on the ink footer the lockup sits inside a cream signature card.
+- **OG image, structured data:** use the official lockup / full logo.
+- **Favicons:** original Conbray C-block marks from the previous site (`favicon.ico`, `favicon-32.png`, `favicon-192.png`, `apple-touch-icon.png`).
+- The earlier custom typographic `[CO] NB R [AY]` wordmark and the giant footer "CONBRAY" watermark were removed.
 
 ### 4.5 Photography
 
@@ -146,9 +151,9 @@ Each section uses a different layout family so scrolling feels like turning page
 | # | Section | Job | Layout family | Signature detail |
 |---|---|---|---|---|
 | 1 | **Hero** | Stop the scroll; state the promise; make the concept interactive | Typographic poster + layered match deck | Front card plays the active creator's real reel inline (**Play reel**, sound, native controls); "Up next" card advances; CLICK disc cycles 4 verified pairings, pauses any playing video, fires spark burst; live ticket; 2-line desktop headline / 4-line mobile stack |
-| 2 | **Proof band** | Back the promise with numbers and recognizable brands | 4-cell ruled stat bar + 4 logo tiles + typographic "Also in the mix" row | Count-up on 50+, 6, 100+ and 0 layers (SSR shows final values) |
-| 3 | **Work** | Show range across four real partnerships | 4 distinct case files: orange split dossier → ink/photo + cobalt block → full-width fitness strip | Each links to a full case-study page |
-| 4 | **Client testimonial** | Provide human proof from a real client; let visitors hear HyugaLife in their own words | Dark full-bleed cinema band: huge headline + key points on the left, tall portrait film on the right | Self-hosted 0:55 HyugaLife film with native **Play client testimonial** facade, sound, controls and fallback file link; "In this video" paraphrased highlights; gold offset frame |
+| 2 | **Proof band** | Back the promise with numbers and recognizable brands | 4-cell ruled stat bar + 8 brand cards (4×2) + mix/separate-conversation rows | Count-up on 1,000+ vetted creators, 500+ creators gone live for HyugaLife, 100+ creators went live on Flipkart, 50+ brands worked with; Gritzo, HealthKart, MyProtein, PURPLE added from current deck; MuscleBlaze partner-agency footnote and Amazon / The Whole Truth conversations |
+| 3 | **Work** | Show range across five real partnerships | 5 distinct case files: orange HyugaLife dossier → amber/ink Gritzo results card → ink/photo Mosaic + cobalt Flipkart → full-width fitness strip | Each links to a full case-study page; Gritzo adds the client message "Nice work on taking the campaign live on time" |
+| 4 | **Client testimonial** | Provide human proof from real clients; let visitors hear HyugaLife and see Gritzo's post-campaign message | Dark full-bleed cinema band: huge headline + two proof cards on the left, tall portrait film on the right | Self-hosted 0:55 HyugaLife film with native **Play client testimonial** facade; paraphrased "In this video" highlights; Gritzo chat-style card with heart reaction; gold offset frame |
 | 5 | **Services** | Explain the offer and the no-handoffs model | Sticky portrait visual + interactive ledger | Selecting a row swaps the visual and animated panel; mobile shows an inline image; imagery balanced across genders and a mixed creator crew |
 | 6 | **Verticals** | Prove depth in six categories | Dark bento photo grid (6 cells: 6×2, 3×2, 3×1, 3×1, 4×1, 8×1) | Index chips, full-bleed crops, gradient scrims; 3 men / 3 women across the six categories |
 | 7 | **Why Conbray** | Change the emotional temperature and state operating principles | Full-bleed signal orange spread + 3 staggered editorial columns | One black marquee band with six operating phrases |
@@ -156,11 +161,11 @@ Each section uses a different layout family so scrolling feels like turning page
 | 9 | **On camera** | Provide social proof in the wild | Dark horizontal film-strip rail of 5 real creator videos | Inline native MP4 playback (only one reel at a time; previous pauses automatically), scroll-snap rail, prev/next buttons, separate **Play** button and per-reel **Watch on Instagram** link, `Open on Instagram` shortcut while playing |
 | 10 | **Creators** | Convert creator audience | Blueprint cobalt split: manifesto + checklist, tilted ring-light portrait | Gold offset frame + "No follower obsession" sticker; external Google Form |
 | 11 | **Contact** | Convert brand audience | Big headline + direct contact rail + tactile brief sheet | Full validation, focus management, two-step mailto handoff, copy/edit/direct fallbacks |
-| — | **Footer** | Close with confidence | Client-style link block + giant cropped watermark | Oversized CONBRAY typographic bleed, "Back to top", brand-ownership + stock-model disclaimer |
+| — | **Footer** | Close with confidence | Client-style link block + official lockup on a cream signature card | No typographic watermark; "Back to top", brand-ownership + stock-model disclaimer |
 
 ### Supporting routes
 
-- `/work/hyugalife`, `/work/mosaic-wellness`, `/work/flipkart`, `/work/muscleblaze` — statically generated case files with brand-coloured heroes, numbers band, brief/actions/proof, "Conbray on the work" house line, next-case CTA, and the full **Client testimonial** film band on the HyugaLife page.
+- `/work/hyugalife`, `/work/gritzo`, `/work/mosaic-wellness`, `/work/flipkart`, `/work/muscleblaze` — statically generated case files with brand-coloured heroes, numbers band, brief/actions/proof, "Conbray on the work" house line and next-case CTA. HyugaLife carries the full **Client testimonial** film band; Gritzo carries the client message and a dedicated results graphic, keeping stock people off a real client story.
 - `/privacy`, `/terms` — migrated legal pages with a sticky table of contents and readable measure. Privacy wording was updated to reflect the mailto brief builder, self-hosted fonts, self-hosted video playback, and outbound Instagram links.
 
 ### Reliable in-page navigation
@@ -187,14 +192,17 @@ Motion is authored in four tiers:
 
 ### Verified facts only
 
-Every public number, brand name, and claim traces to the source site:
+Every public number, brand name, and claim traces to the original site and the newer Conbray Deck (2):
 
+- 1,000+ vetted creators; fresh outreach when a brief needs someone outside the network.
 - 50+ brands worked with; 6 verticals; no layers between brief and execution.
-- HyugaLife: 100+ creators managed, ongoing six-month partnership, referral to another brand, client testimonial video.
+- HyugaLife: long-term creator partnership built campaign by campaign; **500+ creators gone live**; **12+ months working together**; sourcing, campaign execution and ongoing programme management; referred Conbray to another brand; client testimonial video.
+- Gritzo: regional campaign across Gujarat; **30+ creators live**; **₹0.20 cost per view**; **2 weeks to go live**; delivered on time and now moving into larger campaigns; client message "Nice work on taking the campaign live on time."
+- Flipkart: helped build their live creator programme, bringing creators onto the Flipkart app; **100+ creators went live**; ongoing, long-term and still hands-on today.
 - Mosaic Wellness: multi-creator campaign for its GLP-1 weight-loss line; credibility and careful messaging matter more than reach.
-- Flipkart: ongoing, long-term partnership helping build out its live-commerce program; still hands-on today.
 - MuscleBlaze: contribution via a partner agency, outreach and execution across 15+ fitness micro-creators (disclosure repeated on cards and page).
-- "Also in the mix": HealthKart, Alpino, Pintola, Rareism, Bear House, Purple, Brillare, + more, explicitly qualified as consults, one-off collabs, and conversations in motion.
+- Brand wall: HyugaLife, Gritzo, Flipkart, HealthKart, MuscleBlaze, MyProtein, PURPLE and Mosaic Wellness. Footnote: MuscleBlaze delivered via a partner agency; separate brand conversations: Amazon and The Whole Truth.
+- "Also in the mix": Alpino, Pintola, Rareism, Bear House, Brillare, + more — consults, one-off collabs and conversations in motion.
 - Creator recruitment: five verticals (fitness, beauty, lifestyle, D2C, finance), paid campaigns, long-term partnerships, no spam/random DMs, no follower minimum obsession.
 - Contact: `connect@conbray-net.com`, `+91 74280 64683`, four budget bands, seven category options, one-business-day reply promise.
 
@@ -202,7 +210,7 @@ Every public number, brand name, and claim traces to the source site:
 
 - **No Dr. Abhinav × Mosaic attribution.** His GLP-1 reel is credited as a health explainer; only the two HyugaLife reels sit with HyugaLife, and Rachana × MuscleBlaze / Lucky Flexx × HK Vitals are labelled as creator posts.
 - **No "coming soon".** Dropped the old placeholder line.
-- **No fabricated quotes.** HyugaLife has a video testimonial, not a written quote; house pull-lines are labelled "Conbray on the work" and never shown as client quotes.
+- **No fabricated quotes.** HyugaLife has a video testimonial and Gritzo has its own client message; house pull-lines are labelled "Conbray on the work" and never shown as client quotes.
 - **No fake social proof.** No invented logos, awards, team, founding year, addresses, social handles, or campaign metrics.
 - **"Referred us to another brand"** stays unnamed.
 - **Flipkart** is never said to be built "from the ground up".
@@ -253,11 +261,11 @@ If Conbray later wants server-side delivery, wire the submit handler to a form e
 
 | Page | Performance | Accessibility | Best Practices | SEO | LCP | CLS | TBT |
 |---|---|---|---|---|---|---|---|
-| `/` | 100 | 100 | 100 | 100 | 0.9 s | 0 | 70 ms |
-| `/work/hyugalife` | 100 | 100 | 100 | 100 | 0.9 s | 0 | 40 ms |
+| `/` | 100 | 100 | 100 | 100 | 1.1 s | 0 | 20–70 ms |
+| `/work/gritzo` | 100 | 100 | 100 | 100 | 0.9 s | 0 | 40 ms |
 
 - TypeScript `tsc --noEmit`: clean.
-- `next build`: all 11 routes generated statically; four case pages via `generateStaticParams`.
+- `next build`: all 12 routes generated statically; five case pages via `generateStaticParams` (`hyugalife`, `gritzo`, `mosaic-wellness`, `flipkart`, `muscleblaze`).
 - Manual interaction checks: hero CLICK cycles all four pairings and updates the live region; services ledger switches active panel + visual; **hash links scroll on every click even when the hash is unchanged** (hero "See the work", header Work after scrolling back up, mobile menu closes + scrolls); **all five reel videos play inline** (one at a time, automatic pause of the previous reel) and each card's **Watch on Instagram** link opens its exact reel in a new tab; **the HyugaLife testimonial plays natively with sound** on the homepage and case page (paused=false, readyState=4, controls shown, duration 54.7 s); contact form validates empty/invalid states, focuses the first invalid field, builds a complete mailto draft, copies the brief, returns to edit mode with values preserved, and centres/focuses the confirmation panel; mobile menu opens, locks scroll, closes on Escape and link click.
 - Responsive checks: no horizontal overflow at 1440, 1024, 768 or 390 px on home and case pages; all visible images load (0 broken).
 - Video checks: all five reels played through to `readyState=4` in-browser; playing a new reel pauses the previous one; clicking the first card's "Watch on Instagram" opened `https://www.instagram.com/reel/Daw4UEapNFK/` in a new tab; the HyugaLife testimonial played on both homepage and case page (`paused=false`, 54.7 s duration).
@@ -273,9 +281,9 @@ If Conbray later wants server-side delivery, wire the submit handler to a form e
 2. **Form delivery:** confirm whether `connect@conbray-net.com` is the right inbox and whether to wire a server endpoint (Formspree/Resend/Vercel Function) instead of the mailto handoff.
 3. **Testimonial:** the real HyugaLife film is now compressed and self-hosted, with a prominent native player on the homepage and HyugaLife case page, plus paraphrased "In this video" highlights (Tier 2/3 scouting, communication, fast turnaround, early-stage startup recommendation). Speaker identity (auto-transcript suggests Gaurav Ojha, HyugaLife) and any verbatim quote or timed captions still need client confirmation before being added. Current attribution remains "HyugaLife team".
 4. **Reel attribution & rights:** confirm all five Instagram collabs should remain public and whether the GLP-1 / HK Vitals posts belong on the homepage rail long-term. Confirm usage rights for each.
-5. **50+ brands claim:** only eleven brands are named on the page; keep or soften "50+" depending on how Conbray wants to substantiate it.
+5. **Brand claims & logo usage:** the deck now documents 1,000+ vetted creators, the updated HyugaLife/Gritzo/Flipkart numbers and the brand wall. The supplied logo is used strictly as provided; keep all future brand placements to this artwork.
 6. **Creator Google Form:** its live title is "Being a Conbray creator is soo cool :)" with no description. Update the form fields/copy and share the new link if changed.
-7. **Case-study visuals:** approved real stills are used for HyugaLife. Mosaic still uses an illustrative stock portrait (now labelled "Wellness" and disclosed in the footer), Flipkart uses a neutral phone-on-tripod recording image, and MuscleBlaze uses an editorial gym photo. Swap in approved campaign stills when available.
+7. **Case-study visuals:** approved real stills are used for HyugaLife; Gritzo uses a results graphic built only from deck facts (no stock people); Mosaic still uses an illustrative stock portrait (labelled "Wellness" and disclosed in the footer), Flipkart uses a neutral phone-on-tripod recording image, and MuscleBlaze uses an editorial gym photo. Swap in approved campaign stills when available.
 8. **Logo files for "Also in the mix" brands:** currently shown as typographic names, which is honest; official SVG logos can be added if permission is confirmed.
 
 ---
@@ -290,4 +298,5 @@ If Conbray later wants server-side delivery, wire the submit handler to a form e
 - [`research/assets-manifest.md`](../research/assets-manifest.md) — 18 Pexels photos, photographers, URLs, licence and reuse notes.
 - [`research/representation-audit.md`](../research/representation-audit.md) — whole-site gender/repetition audit and the rebalanced 3M/3F verticals mapping.
 - [`research/gender-balance-manifest.md`](../research/gender-balance-manifest.md) — 7 male/mixed creator photos sourced to fix the verticals imbalance.
+- [`research/deck-2-update.md`](../research/deck-2-update.md) — page-by-page extraction of Conbray Deck (2), superseded numbers, brand-logo rules and all site changes made from the deck.
 - Reference library: separate [`references`](https://github.com/BinarySpecter/references) repo — saved X threads, 16 reference notes, 14 screenshots and the full synthesis.

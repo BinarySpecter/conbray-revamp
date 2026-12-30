@@ -7,16 +7,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { width: 1200px; height: 630px; overflow: hidden; background: #F3EFE6; color: #111110; font-family: 'Manrope', sans-serif; }
-  .poster { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #F3EFE6; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: #EFEBDA; color: #111110; font-family: 'Manrope', sans-serif; }
+  .poster { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #EFEBDA; }
   .grid { position: absolute; inset: 0; background-image: linear-gradient(to right, rgba(17,17,16,.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(17,17,16,.05) 1px, transparent 1px); background-size: 100px 100px; mask-image: linear-gradient(to bottom, #000, transparent 92%); }
   .disc { position: absolute; width: 380px; height: 380px; border-radius: 50%; background: #FC471A; right: -90px; top: -130px; }
   .disc::after { content:""; position:absolute; inset: 28px; border-radius: 50%; border: 1.5px solid rgba(17,17,16,.25); }
   .ring { position: absolute; width: 240px; height: 240px; border-radius: 50%; border: 42px solid rgba(17,17,16,.06); right: 240px; bottom: -100px; }
   .top { position: absolute; top: 42px; left: 56px; right: 56px; display: flex; align-items: center; justify-content: space-between; z-index: 5; }
-  .logo { display: flex; align-items: stretch; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 29px; line-height: 1; letter-spacing: -0.055em; text-transform: uppercase; }
-  .logo span { padding: 4px 5px 6px; }
-  .logo .blk { background: #FC471A; padding-left: 10px; padding-right: 10px; }
+  .logo-img { height: 78px; width: auto; display: block; }
   .meta { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: rgba(17,17,16,.62); }
   .headline { position: absolute; top: 132px; left: 52px; z-index: 6; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; text-transform: uppercase; font-size: 86px; line-height: .88; letter-spacing: -0.06em; white-space: nowrap; }
   .headline .orange { color: #FC471A; }
@@ -27,16 +25,16 @@
   .sub p { margin-top: 12px; font-size: 16px; font-weight: 600; color: rgba(17,17,16,.65); }
   .sub .dot { display:inline-block; width: 7px; height: 7px; border-radius: 50%; background: #FC471A; margin-right: 8px; vertical-align: middle; }
   .cards { position: absolute; right: 54px; bottom: 40px; width: 390px; height: 322px; z-index: 7; }
-  .card { position: absolute; width: 164px; height: 252px; border-radius: 16px; overflow: hidden; background: #111110; box-shadow: 0 26px 48px -22px rgba(17,17,16,.55); border: 5px solid #F3EFE6; }
+  .card { position: absolute; width: 164px; height: 252px; border-radius: 16px; overflow: hidden; background: #111110; box-shadow: 0 26px 48px -22px rgba(17,17,16,.55); border: 5px solid #EFEBDA; }
   .card img { width: 100%; height: 100%; object-fit: cover; }
   .card.one { left: 12px; top: 34px; transform: rotate(-6deg); }
   .card.two { left: 184px; top: 14px; transform: rotate(5deg); }
-  .ticket { position: absolute; left: 0; right: 0; bottom: 4px; height: 58px; border-radius: 14px; background: #FAF7F1; border: 1px solid rgba(17,17,16,.14); display: flex; align-items: center; gap: 10px; padding: 0 14px; box-shadow: 0 18px 34px -24px rgba(17,17,16,.5); }
+  .ticket { position: absolute; left: 0; right: 0; bottom: 4px; height: 58px; border-radius: 14px; background: #F8F5EC; border: 1px solid rgba(17,17,16,.14); display: flex; align-items: center; gap: 10px; padding: 0 14px; box-shadow: 0 18px 34px -24px rgba(17,17,16,.5); }
   .ticket .col { flex: 1; min-width: 0; }
   .ticket .k { font-family: 'DM Mono', monospace; font-size: 8px; letter-spacing: .14em; text-transform: uppercase; color: rgba(17,17,16,.45); }
   .ticket .v { margin-top: 3px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 14px; letter-spacing: -0.03em; text-transform: uppercase; white-space: nowrap; }
   .ticket .x { width: 26px; height: 26px; border-radius: 50%; background: #FC471A; display: grid; place-items: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 16px; flex: none; }
-  .badge { position: absolute; left: 150px; top: 8px; background: #111110; color: #F3EFE6; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; padding: 7px 10px; border-radius: 99px; transform: rotate(5deg); z-index: 9; }
+  .badge { position: absolute; left: 150px; top: 8px; background: #111110; color: #EFEBDA; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; padding: 7px 10px; border-radius: 99px; transform: rotate(5deg); z-index: 9; }
 </style>
 </head>
 <body>
@@ -45,8 +43,8 @@
   <div class="ring"></div>
   <div class="disc"></div>
   <div class="top">
-    <div class="logo"><span class="blk">CO</span><span>NB</span><span>R</span><span class="blk">AY</span></div>
-    <div class="meta">India · Creator-led growth studio</div>
+    <img class="logo-img" src="../public/images/brand/conbray-lockup.png" alt="">
+    <div class="meta">Influencer marketing · India</div>
   </div>
   <div class="headline">
     <span class="line">Creators <span class="orange">×</span> Brands.</span>
@@ -55,7 +53,7 @@
   <div class="sub">
     <div class="rule"></div>
     <h2>Vetted creators.<br/>Campaigns run end to end.</h2>
-    <p><span class="dot"></span>50+ brands &nbsp;·&nbsp; Six verticals &nbsp;·&nbsp; Zero agency layers</p>
+    <p><span class="dot"></span>1,000+ vetted creators &nbsp;·&nbsp; 500+ creators gone live for HyugaLife &nbsp;·&nbsp; 50+ brands</p>
   </div>
   <div class="cards">
     <div class="card one"><img src="../public/images/reels/rachana-muscleblaze.jpg" alt=""></div>

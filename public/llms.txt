@@ -1,21 +1,27 @@
 # Conbray — Creators × Brands
 
-> India-based influencer marketing agency connecting brands with vetted creators across fitness, beauty, lifestyle, D2C, finance and consumer tech. Campaigns run end to end.
+> Influencer marketing, built around the right creators. Conbray is an India-based agency running influencer campaigns, creator programmes and live commerce end to end.
 
 ## Key facts
-- 50+ brands worked with; 6 verticals; no layers between brief and execution.
-- HyugaLife: built their creator program from the ground up, 100+ creators managed, ongoing six-month partnership, referred Conbray to another brand.
+- 1,000+ vetted creators in the network. If a brief needs someone outside the network, Conbray goes and finds them.
+- 50+ brands worked with.
+- 6 verticals: Fitness & Nutrition, Beauty, Lifestyle, D2C, Finance, Consumer Tech.
+- HyugaLife: long-term creator partnership built campaign by campaign; 500+ creators gone live; 12+ months working together; referred Conbray to another brand.
+- Gritzo: regional campaign across Gujarat; 30+ creators live; ₹0.20 cost per view; live in 2 weeks; delivered on time and now moving into larger campaigns with Gritzo. Client message: "Nice work on taking the campaign live on time."
 - Mosaic Wellness: multi-creator campaign for its GLP-1 weight-loss line.
-- Flipkart: ongoing, long-term partnership helping build out its live-commerce program; still hands-on today.
+- Flipkart: helped build their live creator programme, bringing creators onto the Flipkart app; 100+ creators went live; ongoing, long-term and still hands-on today.
 - MuscleBlaze: contributed via a partner agency, outreach and execution across 15+ fitness micro-creators.
-- Also in the mix: HealthKart, Alpino, Pintola, Rareism, Bear House, Purple, Brillare, + more (consults, one-off collabs and conversations in motion).
-- Services: creator sourcing & matching, campaign management, performance tracking, ambassador programs.
+- Brands worked with include HyugaLife, Gritzo, Flipkart, HealthKart, MuscleBlaze*, MyProtein, PURPLE and Mosaic Wellness. *MuscleBlaze campaign delivered via a partner agency. Separate brand conversations: Amazon and The Whole Truth.
+- Services: creator sourcing & matching, campaign management, performance tracking, creator programmes.
+- Process: Brief → Shortlist → Execute → Report. Reporting covers spend, views, reach, engagement, CPM and what to recommend next.
+- Why Conbray: The right creators. Deadlines mean deadlines. We show up (and work Sundays when the campaign needs us).
 - Contact: connect@conbray-net.com, +91 74280 64683. We reply within one business day.
 - Creator applications: https://docs.google.com/forms/d/e/1FAIpQLSfq8HsYBpY2YUfk9p4xqU7b6ypQ9HCW9Mvg6YhTkLIdfWzJKw/viewform?usp=header
 
 ## Pages
 - /: Home
 - /work/hyugalife
+- /work/gritzo
 - /work/mosaic-wellness
 - /work/flipkart
 - /work/muscleblaze

@@ -1,6 +1,6 @@
 # Conbray — Creators × Brands
 
-A ground-up revamp of [Conbray](https://conbray.com/), an India-based influencer marketing agency connecting brands with vetted creators across fitness, beauty, lifestyle, D2C, finance and consumer tech.
+A ground-up revamp of [Conbray](https://conbray.com/), an India-based influencer marketing agency running influencer campaigns, creator programmes and live commerce for brands including HyugaLife, Gritzo, Flipkart, HealthKart, MuscleBlaze, MyProtein and PURPLE.
 
 **Live site:** [https://conbray-revamp.vercel.app](https://conbray-revamp.vercel.app)  
 **Repository:** [https://github.com/BinarySpecter/conbray-revamp](https://github.com/BinarySpecter/conbray-revamp)
@@ -11,7 +11,11 @@ A ground-up revamp of [Conbray](https://conbray.com/), an India-based influencer
 
 > **Creators × Brands. We make it click.**
 
-The new site is built as an editorial **Campaign Desk**: a poster-grade typographic hero, real creator × brand match cards drawn from Conbray's own Instagram collabs, four distinct case files, a playable HyugaLife client-testimonial film, an interactive services ledger, a gender-balanced six-cell verticals bento, five playable creator reels, a cobalt creator chapter, and a footer that ends on the brand rather than a sitemap.
+The new site is built as an editorial **Campaign Desk**: a poster-grade typographic hero, real creator × brand match cards drawn from Conbray's own Instagram collabs, **five** distinct case files (HyugaLife, **Gritzo**, Mosaic Wellness, Flipkart, MuscleBlaze), a playable HyugaLife client-testimonial film paired with a Gritzo client message, an interactive services ledger, a gender-balanced six-cell verticals bento, five playable creator reels, a cobalt creator chapter, and a footer carrying the official Conbray lockup.
+
+### Official brand logo
+
+The supplied Conbray lockup (cream, charcoal wordmark, orange CO/AY blocks and the orange `creators X brands` bar) is used **as supplied**, with only empty surrounding padding trimmed. It renders in the header, footer (on a cream card against the dark footer), OG image and structured data. The site paper token is matched to the logo cream `#EFEBDA`, and favicons/apple icon use the original Conbray C-block marks. The earlier custom typographic wordmark and giant footer watermark were removed.
 
 - Full design rationale and system: [`docs/DESIGN.md`](docs/DESIGN.md)
 - Research, content audit, copy deck and references: [`research/`](research)
@@ -45,11 +49,11 @@ All six videos are self-hosted, web-optimised H.264/AAC MP4s:
 | Page | Performance | Accessibility | Best Practices | SEO |
 |---|---|---|---|---|
 | `/` | 100 | 100 | 100 | 100 |
-| `/work/hyugalife` | 100 | 100 | 100 | 100 |
+| `/work/gritzo` | 100 | 100 | 100 | 100 |
 
-LCP 0.9 s, CLS 0, TBT 40–70 ms. No horizontal overflow at 1440 / 1024 / 768 / 390 px. All six self-hosted videos were played and verified in a real browser (readyState 4, audio included, one reel at a time).
+Homepage LCP 1.1 s (0.9 s on Gritzo), CLS 0, TBT 20–70 ms. No horizontal overflow at 1440 / 1024 / 768 / 390 px on home and case pages. All six self-hosted videos, hash navigation and mobile menu were verified in a real browser.
 
-**Mobile scroll stability:** no section is hidden behind a scroll-triggered reveal. Every section is present and visible in the server-rendered HTML, and the four brand logos are eager-loaded. The proof-band numbers keep their count-up animation, but it runs **in place, once**, when the stats enter view: sections never go blank, numbers never reset when scrolling back, updates bypass React re-renders, and screen readers get the final value immediately. The hero uses `100svh` (not `100dvh`) so mobile browser-bar show/hide does not resize and shift the page. Simulated mobile smooth scroll to the proof band recorded **0 layout shifts** and a stable scroll position.
+**Mobile scroll stability:** no section is hidden behind a scroll-triggered reveal. Every section is present and visible in the server-rendered HTML, and the eight brand cards are eager-loaded. The proof-band numbers keep their count-up animation, but it runs **in place, once**, when the stats enter view: sections never go blank, numbers never reset when scrolling back, updates bypass React re-renders, and screen readers get the final value immediately. The hero uses `100svh` (not `100dvh`) so mobile browser-bar show/hide does not resize and shift the page. Simulated mobile smooth scroll to the proof band recorded **0 layout shifts** and a stable scroll position.
 
 ---
 
@@ -58,7 +62,8 @@ LCP 0.9 s, CLS 0, TBT 40–70 ms. No horizontal overflow at 1440 / 1024 / 768 / 
 | Route | Purpose |
 |---|---|
 | `/` | Homepage: hero, proof band, work, **HyugaLife client testimonial**, services, verticals, why Conbray, process, **playable creator reels**, creator CTA, contact |
-| `/work/hyugalife` | HyugaLife case file + the native client testimonial film |
+| `/work/hyugalife` | HyugaLife case file (500+ creators gone live, 12+ months) + the native client testimonial film |
+| `/work/gritzo` | **New:** Gritzo Gujarat campaign case file (30+ creators live, ₹0.20 CPV, live in 2 weeks) + client message |
 | `/work/mosaic-wellness` | Mosaic Wellness GLP-1 campaign case file |
 | `/work/flipkart` | Flipkart live-commerce case file |
 | `/work/muscleblaze` | MuscleBlaze fitness micro-creator campaign case file |
@@ -92,12 +97,17 @@ No secrets are required.
 
 ## Content integrity
 
-All business claims come from the original Conbray site. Key guardrails:
+All business claims come from the original Conbray site and the newer **Conbray Deck (2)** (`research/deck-2-update.md`). Where the deck updates earlier numbers, the deck wins. Key guardrails:
 
-- **100+ creators** is always tied to HyugaLife's ongoing six-month creator program, never described as total network size.
-- **MuscleBlaze** always carries "via a partner agency".
-- **"Also in the mix"** brands (HealthKart, Alpino, Pintola, Rareism, Bear House, Purple, Brillare) are described as consults, one-off collabs and conversations in motion, not retained clients.
+- **HyugaLife:** 500+ creators gone live, 12+ months working together, long-term creator partnership built campaign by campaign. The old 100+ / six-month figures are superseded.
+- **Gritzo:** regional campaign across Gujarat, 30+ creators live, ₹0.20 cost per view, live in two weeks; client message "Nice work on taking the campaign live on time."
+- **Flipkart:** 100+ creators went live on the Flipkart app through the live creator programme; ongoing, long-term and still hands-on today.
+- **1,000+ vetted creators** in the network; fresh outreach is used when a brief needs someone outside it.
+- **MuscleBlaze** always carries "via a partner agency."
+- **Brand wall:** HyugaLife, Gritzo, Flipkart, HealthKart, MuscleBlaze, MyProtein, PURPLE and Mosaic Wellness. Separate brand conversations: Amazon and The Whole Truth (per deck). Remaining mix brands Alpino, Pintola, Rareism, Bear House and Brillare stay labelled as consults / one-off collabs / conversations in motion.
 - The **Dr. Abhinav Garg GLP-1 reel** is credited as a health explainer, not as a Mosaic Wellness deliverable.
+- **Why Conbray** uses the deck's three current principles: The Right Creators, Deadlines Mean Deadlines, We Show Up.
+- **Process & reporting** use the deck's copy, including spend, views, reach, engagement, CPM and recommendations.
 - **No invented quotes, metrics, awards, team, founding year, social links or addresses.**
 - **Stock photography is disclosed:** the footer notes that some licensed stock is used for illustration and people shown are models, not Conbray clients, creators or staff. Real creator posts and the real HyugaLife testimonial are used wherever possible.
 - The **HyugaLife video testimonial** is the original Google Drive master (54.6 s, 4K portrait), compressed to a 720×1280 H.264 MP4 and self-hosted so it plays natively on the homepage and the HyugaLife case page. The original neutral framing is kept; speaker identity and written quotes remain unconfirmed. The "In this video" summary bullets are paraphrased from the recording.
@@ -134,12 +144,14 @@ components/
   home/                         # homepage chapters + testimonial-band.tsx
 lib/content.ts                  # single source of truth for all site copy + case data
 public/
-  images/clients/               # original Conbray client logos
+  images/brand/                 # official Conbray lockup + full logo (supplied artwork)
+  images/clients/               # client logos + 600×250 brand-wall cards (incl. Gritzo)
   images/reels/                 # real stills from Conbray's five Instagram collabs
   images/site/                  # sourced Pexels photography (verticals, services, cases)
   images/testimonials/          # HyugaLife testimonial poster
+  images/work/                  # Gritzo results graphic
   videos/                       # self-hosted testimonial + reel MP4s
-  og.jpg, favicon.svg, favicon.ico, apple-touch-icon.png
+  og.jpg, favicon.ico, favicon-32.png, favicon-192.png, apple-touch-icon.png
 docs/DESIGN.md                  # design philosophy + system + QA notes
 research/                       # research tracks (see below)
 ```
@@ -172,7 +184,9 @@ Reference threads supplied by the client:
 - **Client logos:** HyugaLife, Mosaic Wellness, Flipkart and MuscleBlaze, carried over from the original site and used only to describe work Conbray has done with them. All marks belong to their respective owners; no endorsement is implied.
 - **Creator reel stills:** cropped from the five public Instagram posts linked on the homepage and original site. Full links and handles are on each card.
 - **Editorial photography:** 18 photos were sourced from [Pexels](https://www.pexels.com/license/) under the free Pexels License (commercial use, no attribution required); 15 are wired into production pages and the full set is kept in `research/assets-sourced/` with source URLs. Photographers include Sayantan Dhar, upender photography, THEMRSINGH, Aman Bakshi, Harsh Photographer, ALOK DAS, Rohit Sharma, Anurag Jamwal, Divya Modi, Rajib Ahmed, Sanket Mishra, Zura Modebadze, Anil Sharma, Satyam Pixels and George Milton. Full source URLs and per-file usage notes are in [`research/assets-manifest.md`](research/assets-manifest.md).
-- **Conbray logo:** original 1600×1600 asset preserved at `public/images/site/conbray-logo.png` for structured data/legacy reference; header/footer wordmark rebuilt in type/CSS.
+- **Conbray logo:** official supplied lockup used as supplied in header, footer, OG and structured data (`public/images/brand/`). No custom redraw or recolour. Favicons use the original Conbray C-block assets.
+- **Client logos:** Gritzo, HealthKart, MyProtein and PURPLE marks are cropped from the supplied Conbray Deck (2); HyugaLife, Flipkart, MuscleBlaze and Mosaic assets came from the original site.
+- **Deck:** Conbray Deck (2), supplied by the client on 30 December 2026; extraction and mapping documented in [`research/deck-2-update.md`](research/deck-2-update.md), source in `research/deck-2/`.
 
 ---
 

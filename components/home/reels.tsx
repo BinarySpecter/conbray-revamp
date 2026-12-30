@@ -184,8 +184,8 @@ export function ReelsSection() {
               Straight from <span className="text-signal">the feed.</span>
             </h2>
             <p className="mt-5 max-w-[37rem] text-pretty text-[1.02rem] leading-relaxed text-paper/65 md:text-[1.1rem]">
-              A handful of creator posts from campaigns we&apos;ve run, across brands and
-              verticals. Press play to watch each reel right here, or open it on Instagram.
+              Real creator content from campaigns we have run, across brands and verticals. Press
+              play to watch each reel right here, or open it on Instagram.
             </p>
           </Reveal>
 

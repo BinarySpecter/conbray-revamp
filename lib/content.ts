@@ -3,7 +3,7 @@ export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://conbray.com",
   title: "Conbray — Creators × Brands | Influencer Marketing Agency, India",
   description:
-    "Conbray pairs India's most trusted creators with brands built to move, and runs the campaign end to end. 50+ brands. Six verticals. No layers.",
+    "Conbray pairs brands with the right creators and runs campaigns end to end. 1,000+ vetted creators. 500+ creators gone live for HyugaLife. 50+ brands.",
   email: "connect@conbray-net.com",
   phoneDisplay: "+91 74280 64683",
   phoneHref: "tel:+917428064683",
@@ -17,14 +17,14 @@ export const TESTIMONIAL = {
   duration: "0:55",
 } as const;
 
-export type NavLink = { label: string; href: string };
-
-export const NAV_LINKS: NavLink[] = [
+export const NAV_LINKS = [
   { label: "Work", href: "/#work" },
   { label: "Services", href: "/#services" },
   { label: "Verticals", href: "/#verticals" },
   { label: "Creators", href: "/#creators" },
-];
+] as const;
+
+export const SERVICE_LINES = ["Influencer campaigns", "Creator programmes", "Live commerce"] as const;
 
 export const BUDGETS = [
   "Under ₹1 Lakh",
@@ -64,6 +64,7 @@ export type CaseStudy = {
   approach: string[];
   proof: string;
   note?: string;
+  clientMessage?: { text: string; meta: string };
   featured?: boolean;
 };
 
@@ -73,13 +74,13 @@ export const CASES: CaseStudy[] = [
     brand: "HyugaLife",
     logo: "/images/clients/hyugalife.png",
     logoAlt: "HyugaLife logo",
-    category: "Creator Program · Wellness",
-    shortCategory: "Creator Program",
-    title: "A creator program built from scratch. Then scaled past 100.",
+    category: "Creator Partnership · Wellness",
+    shortCategory: "Creator Partnership",
+    title: "A long-term creator partnership, built campaign by campaign.",
     cardSummary:
-      "We built HyugaLife's creator program from the ground up, sourcing, vetting and managing a roster of 100+ creators across an ongoing six-month partnership.",
+      "A long-term creator partnership built campaign by campaign: 500+ creators gone live, with creator sourcing, campaign execution and ongoing programme management.",
     summary:
-      "From first shortlist to a 100+ creator roster, we built and ran HyugaLife's creator program end to end.",
+      "A long-term creator partnership built campaign by campaign. 500+ creators gone live across 12+ months of sourcing, execution and ongoing programme management.",
     accent: "#F47B20",
     accentName: "signal",
     image: "/images/reels/hardik-hyugalife.jpg",
@@ -87,33 +88,75 @@ export const CASES: CaseStudy[] = [
       "Creator Hardik Arora speaking to camera at home, still from a HyugaLife Instagram reel.",
     imagePosition: "50% 25%",
     metrics: [
-      { value: "100+", label: "Creators managed" },
-      { value: "6 mo", label: "Ongoing partnership" },
+      { value: "500+", label: "Creators gone live" },
+      { value: "12+ mo", label: "Working together" },
       { value: "Referral", label: "Referred us to another brand" },
     ],
     facts: [
-      { label: "Partnership", value: "Ongoing six-month engagement" },
-      { label: "Scope", value: "Sourcing, vetting, management" },
+      { label: "Partnership", value: "12+ months and ongoing" },
+      { label: "Scope", value: "Sourcing, campaign execution, programme management" },
       { label: "Category", value: "Wellness" },
     ],
     brief:
-      "HyugaLife's creator program was built from the ground up. That meant sourcing creators, vetting every name before it joined the roster, and managing the program as it grew to 100+ creators over an ongoing six-month partnership.",
+      "HyugaLife wanted a long-term creator partnership built campaign by campaign. That meant sourcing the right creators, executing each campaign, and managing the programme as it grew.",
     approach: [
-      "Sourced and vetted creators against the brand, not a generic follower count.",
-      "Built and managed a roster that grew to 100+ creators.",
-      "Ran the program end to end across an ongoing six-month partnership.",
+      "Sourced creators campaign by campaign, including fresh outreach where the brief needed it.",
+      "Executed campaigns end to end across the partnership.",
+      "Managed the ongoing programme as 500+ creators went live over 12+ months.",
     ],
     proof:
-      "The partnership is ongoing, the roster grew to 100+ creators, and the HyugaLife team referred us to another brand.",
-    note: "Hear it straight from the HyugaLife team in the client testimonial below.",
+      "500+ creators gone live over 12+ months of working together. The partnership is ongoing, and the HyugaLife team referred us to another brand.",
+    note: "Hear it straight from the HyugaLife team in the client film below.",
     featured: true,
+  },
+  {
+    slug: "gritzo",
+    brand: "Gritzo",
+    logo: "/images/clients/gritzo.png",
+    logoAlt: "Gritzo logo",
+    category: "Regional Campaign · Gujarat",
+    shortCategory: "Regional Campaign",
+    title: "A regional campaign across Gujarat. Tight timeline, efficient delivery.",
+    cardSummary:
+      "A regional campaign across Gujarat on a tight timeline: 30+ creators live at ₹0.20 cost per view, live in two weeks. Gritzo is now moving into larger campaigns with Conbray.",
+    summary:
+      "A regional campaign across Gujarat, delivered on a tight timeline. 30+ creators live at ₹0.20 cost per view, live in two weeks.",
+    accent: "#E3A63B",
+    accentName: "yellow",
+    image: "/images/work/gritzo-campaign.jpg",
+    imageAlt:
+      "Gritzo campaign results: 30+ creators live, ₹0.20 cost per view, and two weeks to go live.",
+    imagePosition: "50% 50%",
+    metrics: [
+      { value: "30+", label: "Creators live" },
+      { value: "₹0.20", label: "Cost per view" },
+      { value: "2 weeks", label: "To go live" },
+    ],
+    facts: [
+      { label: "Region", value: "Gujarat" },
+      { label: "Timeline", value: "Live in two weeks" },
+      { label: "Momentum", value: "Now moving into larger campaigns with Gritzo" },
+    ],
+    brief:
+      "Gritzo needed a regional campaign across Gujarat. The brief called for a tight timeline and efficient delivery.",
+    approach: [
+      "Matched 30+ creators to the brief across Gujarat.",
+      "Took the campaign from brief to live in two weeks.",
+      "Delivered at ₹0.20 cost per view.",
+    ],
+    proof:
+      "Delivered on time: 30+ creators live at ₹0.20 cost per view, live within two weeks. Gritzo is now moving into larger campaigns with Conbray.",
+    clientMessage: {
+      text: "Nice work on taking the campaign live on time",
+      meta: "Gritzo · Client message",
+    },
   },
   {
     slug: "mosaic-wellness",
     brand: "Mosaic Wellness",
     logo: "/images/clients/mosaic-wellness.jpg",
     logoAlt: "Mosaic Wellness logo",
-    category: "GLP-1 Campaign · Multi-creator",
+    category: "Influencer Campaign · GLP-1",
     shortCategory: "Influencer Campaign",
     title: "Credibility first: a multi-creator GLP-1 campaign.",
     cardSummary:
@@ -152,35 +195,35 @@ export const CASES: CaseStudy[] = [
     logoAlt: "Flipkart logo",
     category: "Live Commerce · Long-term Partnership",
     shortCategory: "Live Commerce",
-    title: "Still hands-on. Flipkart's live-commerce build.",
+    title: "Flipkart's live creator programme. Still hands-on.",
     cardSummary:
-      "An ongoing, long-term partnership helping Flipkart build out its live-commerce program. We're still hands-on today.",
+      "We helped build Flipkart's live creator programme, bringing 100+ creators onto the Flipkart app. An ongoing, long-term partnership, still hands-on today.",
     summary:
-      "An ongoing, long-term partnership helping Flipkart build its live-commerce program. We are still hands-on today.",
+      "We helped build Flipkart's live creator programme, bringing creators onto the Flipkart app. 100+ creators went live through the programme, and we are still hands-on today.",
     accent: "#2452D9",
     accentName: "blue",
     image: "/images/site/collab-2.jpg",
     imageAlt: "A phone mounted on a tripod recording a video.",
     imagePosition: "50% 50%",
     metrics: [
-      { value: "Live", label: "Commerce program" },
+      { value: "100+", label: "Creators went live" },
+      { value: "Live", label: "Commerce programme" },
       { value: "Ongoing", label: "Still hands-on today" },
-      { value: "Long-term", label: "Partnership, not a one-off" },
     ],
     facts: [
-      { label: "Partnership", value: "Ongoing and long-term" },
-      { label: "Scope", value: "Live-commerce program build-out" },
-      { label: "Status", value: "Still hands-on today" },
+      { label: "Partnership", value: "Ongoing, long-term" },
+      { label: "Scope", value: "Live creator programme, Flipkart app" },
+      { label: "Result", value: "100+ creators went live" },
     ],
     brief:
-      "Flipkart partnered with Conbray to help build out its live-commerce program. The collaboration has been ongoing and long-term, and we are still hands-on today.",
+      "Flipkart was building out live commerce. We partnered with them to help build their live creator programme, bringing creators onto the Flipkart app.",
     approach: [
-      "Partnered with Flipkart on an ongoing, long-term basis.",
-      "Helped build out its live-commerce program.",
-      "Stayed hands-on, and still are today.",
+      "Helped build Flipkart's live creator programme.",
+      "Brought creators onto the Flipkart app through the programme.",
+      "Stayed hands-on as an ongoing, long-term partner.",
     ],
     proof:
-      "The collaboration is ongoing and long-term, and we are still hands-on today.",
+      "100+ creators went live on the Flipkart app through the programme. The collaboration is ongoing, and we are still hands-on today.",
   },
   {
     slug: "muscleblaze",
@@ -224,66 +267,59 @@ export const CASES: CaseStudy[] = [
 
 export const getCase = (slug: string) => CASES.find((item) => item.slug === slug);
 
-export const BRANDS_MIX = [
-  "HealthKart",
-  "Alpino",
-  "Pintola",
-  "Rareism",
-  "Bear House",
-  "Purple",
-  "Brillare",
-] as const;
+/** Remaining brand conversations named on the previous site. */
+export const BRANDS_MIX = ["Alpino", "Pintola", "Rareism", "Bear House", "Brillare"] as const;
+
+/** Named as separate brand conversations in the current agency deck. */
+export const SEPARATE_CONVERSATIONS = ["Amazon", "The Whole Truth"] as const;
 
 export const SERVICES = [
   {
     number: "01",
     title: "Creator sourcing & matching",
     summary:
-      "We shortlist creators against your brief, not a generic follower count.",
-    body: "Audience fit, content quality and past brand performance all factor in before a name reaches you.",
+      "We match creators to the brief, including fresh outreach when the right face sits outside our network.",
+    body: "We have 1,000+ vetted creators. Every shortlist is built against your brief, not a generic follower count.",
     bullets: [
-      "Audience fit, content quality, past brand performance",
+      "1,000+ vetted creators to start from",
+      "Fresh outreach when the brief needs someone outside the network",
       "A curated shortlist with a rationale for every pick",
-      "Vetted creators, never a directory dump",
     ],
     tag: "Influencer campaigns",
   },
   {
     number: "02",
     title: "Campaign management",
-    summary:
-      "Briefing, negotiation, approvals, schedules and usage rights, handled.",
-    body: "You review outputs instead of chasing creators. We run the campaign from brief to go-live.",
+    summary: "We handle negotiation, content, approvals and scheduled go-live.",
+    body: "We run the approvals and posting schedules ourselves, so the campaign stays on track.",
     bullets: [
-      "Creator briefing and negotiation",
-      "Content approvals and posting schedules",
-      "Usage rights sorted before go-live",
+      "Creator negotiation and content briefing",
+      "Approvals and posting schedules run by us",
+      "Scheduled go-live, owned end to end",
     ],
     tag: "Execution",
   },
   {
     number: "03",
     title: "Performance tracking",
-    summary:
-      "Reach, engagement and content performance, rolled into one clear report.",
-    body: "A post-campaign report you can take straight into your next budget conversation.",
+    summary: "Spend, views, reach, engagement and CPM, rolled into one clear report.",
+    body: "We share what the campaign delivered and what we recommend next.",
     bullets: [
-      "Reach, engagement and content performance",
+      "Spend, views, reach, engagement and CPM",
       "One clear post-campaign report",
-      "Numbers framed for your next budget conversation",
+      "What we recommend next",
     ],
     tag: "Reporting",
   },
   {
     number: "04",
-    title: "Ambassador programs",
-    summary:
-      "A consistent brand face over months, not a one-off post.",
-    body: "For brands that want an ongoing relationship with creators instead of a single spike in attention.",
+    title: "Creator programmes",
+    summary: "A long-term creator partnership built campaign by campaign.",
+    body: "Creator sourcing, campaign execution and ongoing programme management for brands that want a consistent presence.",
     bullets: [
-      "Long-term creator partnerships",
-      "Ongoing sourcing, management and execution",
-      "Built for consistency, not a one-off spike",
+      "Ongoing programme management",
+      "Built campaign by campaign",
+      "Long-term creator relationships, not one-off posts",
     ],
     tag: "Long-term",
   },
@@ -292,21 +328,21 @@ export const SERVICES = [
 export const PRINCIPLES = [
   {
     number: "01",
-    headline: "Vetted, not just listed.",
-    body: "Every creator in our network is screened for audience quality and content fit before a brand ever sees a name. You get a shortlist worth reading, not a spreadsheet to wade through.",
-    stamp: "Quality over volume",
+    headline: "The right creators.",
+    body: "We have 1,000+ vetted creators. If your brief needs someone outside that network, we go and find them.",
+    stamp: "1,000+ vetted",
   },
   {
     number: "02",
-    headline: "No layers. No telephone game.",
-    body: "Most agencies buffer you from the actual work. We don't. Your brief goes straight to whoever is running the campaign, so nothing gets lost in a chain of account managers.",
-    stamp: "Direct to execution",
+    headline: "Deadlines mean deadlines.",
+    body: "We run the approvals and posting schedules ourselves, so the campaign stays on track.",
+    stamp: "Owned end to end",
   },
   {
     number: "03",
-    headline: "Six verticals. Not all of them.",
-    body: "Fitness, beauty, lifestyle, D2C, finance and consumer tech. We know these spaces well enough to find the right voices, and to push back on a bad brief.",
-    stamp: "Deep, not wide",
+    headline: "We show up.",
+    body: "Your brief goes directly to the team running it. And yes, we work Sundays when the campaign needs us.",
+    stamp: "Direct to the team",
   },
 ] as const;
 
@@ -381,22 +417,22 @@ export const PROCESS = [
   {
     number: "01",
     title: "Brief",
-    body: "We get clear on goals, budget and category before a single creator name comes up.",
+    body: "Tell us your goal, budget, audience and campaign timeline.",
   },
   {
     number: "02",
     title: "Shortlist",
-    body: "You get a curated set of creators matched to the brief, with a rationale for each pick.",
+    body: "We match creators to the brief, including fresh outreach where needed.",
   },
   {
     number: "03",
     title: "Execute",
-    body: "We manage negotiation, briefing, content approvals and posting from our side.",
+    body: "We handle negotiation, content, approvals and scheduled go-live.",
   },
   {
     number: "04",
     title: "Report",
-    body: "A clear performance report lands after go-live: reach, engagement and what to do next.",
+    body: "We share spend, views, reach, engagement, CPM and what we recommend next.",
   },
 ] as const;
 

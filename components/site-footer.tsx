@@ -9,7 +9,7 @@ export function SiteFooter() {
 
   return (
     <footer className="relative overflow-hidden bg-ink text-paper">
-      <div className="mx-auto w-full max-w-[1440px] px-5 pt-16 md:px-8 md:pt-20 lg:px-10">
+      <div className="mx-auto w-full max-w-[1440px] px-5 pb-8 pt-16 md:px-8 md:pb-10 md:pt-20 lg:px-10">
         <div className="grid gap-12 border-b border-paper/15 pb-14 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-6">
             <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-paper/50">
@@ -109,9 +109,12 @@ export function SiteFooter() {
 
         <div className="flex flex-col gap-6 border-b border-paper/15 py-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <Wordmark href={null} size="lg" tone="dark" className="!items-start" />
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-paper/55">
-              Creators have the reach. Brands have the budget. We make it click.
+            <span className="inline-flex rounded-[18px] bg-paper p-3.5 sm:p-4">
+              <Wordmark href={null} size="lg" />
+            </span>
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-paper/65">
+              Influencer marketing, built around the right creators. 1,000+ vetted creators,
+              campaigns run end to end.
             </p>
           </div>
           <p className="font-mono text-[0.68rem] uppercase leading-relaxed tracking-[0.16em] text-paper/65 sm:text-right">
@@ -149,11 +152,6 @@ export function SiteFooter() {
           staff.
         </p>
       </div>
-
-      <div
-        aria-hidden="true"
-        className="footer-watermark pointer-events-none select-none overflow-hidden px-5 pb-0 md:px-8 lg:px-10"
-      />
     </footer>
   );
 }

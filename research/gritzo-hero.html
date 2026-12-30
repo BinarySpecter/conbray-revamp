@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=DM+Mono:wght@400;500&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1600px;height:700px;overflow:hidden;background:#EFEBDA;font-family:'Manrope',sans-serif;color:#111110}
+  .stage{position:relative;width:1600px;height:700px;display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden}
+  .left{position:relative;padding:58px 62px;background:#E3A63B;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+  .left::after{content:"";position:absolute;right:-110px;top:-110px;width:340px;height:340px;border-radius:50%;border:52px solid rgba(17,17,16,.07)}
+  .top{display:flex;align-items:center;gap:22px;position:relative;z-index:2}
+  .logo{width:108px;height:108px;border-radius:18px;background:#fff;display:grid;place-items:center;padding:12px;box-shadow:0 16px 30px -22px rgba(0,0,0,.5)}
+  .logo img{width:100%;height:100%;object-fit:contain}
+  .kicker{font-family:'DM Mono',monospace;font-size:14px;letter-spacing:.16em;text-transform:uppercase;line-height:1.7}
+  .brand{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:46px;line-height:.9;letter-spacing:-.05em;text-transform:uppercase}
+  .hero-stat{position:relative;z-index:2;margin-top:24px}
+  .cpv-label{font-family:'DM Mono',monospace;font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:rgba(17,17,16,.72);margin-bottom:2px}
+  .cpv{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:208px;line-height:.8;letter-spacing:-.075em;white-space:nowrap}
+  .foot{display:flex;justify-content:space-between;align-items:flex-end;border-top:3px solid #111110;padding-top:16px;font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;position:relative;z-index:2}
+  .right{position:relative;background:#161614;color:#F3EFE6;padding:54px 60px;display:grid;grid-template-columns:1fr 1fr;column-gap:38px;align-content:space-between;overflow:hidden}
+  .big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:176px;line-height:.78;letter-spacing:-.075em;color:#FC471A}
+  .big.two{color:#F3EFE6;font-size:128px;margin-top:18px}
+  .lbl{font-family:'DM Mono',monospace;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,239,230,.7);margin-top:20px}
+  .unit{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:56px;line-height:.9;letter-spacing:-.04em;text-transform:uppercase;color:#F3EFE6;align-self:end;padding-bottom:20px}
+  .divider{grid-column:1/-1;height:1px;background:rgba(243,239,230,.2);margin:10px 0 6px}
+  .note{grid-column:1/-1;background:#FC471A;color:#111110;font-weight:700;font-size:25px;line-height:1.32;padding:22px 26px;border-radius:2px;max-width:660px}
+  .note b{font-weight:800}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="left">
+    <div class="top">
+      <div class="logo"><img src="../public/images/clients/gritzo.png" alt=""></div>
+      <div>
+        <div class="kicker">Regional campaign · Gujarat</div>
+        <div class="brand">Gritzo × Conbray</div>
+      </div>
+    </div>
+    <div class="hero-stat">
+      <div class="cpv-label">Cost per view</div>
+      <div class="cpv">₹0.20</div>
+    </div>
+    <div class="foot"><span>30+ creators live</span><span>Tight timeline. Efficient delivery.</span></div>
+  </div>
+  <div class="right">
+    <div>
+      <div class="big">30+</div>
+      <div class="lbl">Creators live</div>
+    </div>
+    <div style="display:flex;align-items:flex-end;gap:16px">
+      <div class="big two">2</div>
+      <div class="unit">Weeks<br>to go live</div>
+    </div>
+    <div class="divider"></div>
+    <div class="note"><b>Delivered on time.</b> Now moving into larger campaigns with Gritzo.</div>
+  </div>
+</div>
+</body>
+</html>

@@ -2,13 +2,13 @@
 
 :root {
   /* Conbray design tokens — see docs/DESIGN.md */
-  --paper: #f3efe6;
-  --paper-soft: #faf7f1;
-  --paper-deep: #e8e2d5;
+  --paper: #efebda;
+  --paper-soft: #f8f5ec;
+  --paper-deep: #e3ddcb;
   --ink: #111110;
   --ink-soft: #1c1b19;
   --ink-muted: #5a5650;
-  --signal: #fc471a;
+  --signal: #f44315;
   --signal-deep: #c9340d;
   --cobalt: #2743ff;
   --gold: #ffc53d;
@@ -90,11 +90,6 @@ textarea {
 
 button {
   cursor: pointer;
-}
-
-img {
-  max-width: 100%;
-  height: auto;
 }
 
 /* Film grain, applied once as a fixed, non-interactive layer */
@@ -405,21 +400,6 @@ body::after {
 
 .pulse-dot {
   animation: pulseDot 1.8s ease-in-out infinite;
-}
-
-.footer-watermark::after {
-  content: "CONBRAY";
-  display: block;
-  max-width: 1440px;
-  margin-inline: auto;
-  font-family: var(--font-display), ui-sans-serif, sans-serif;
-  font-weight: 800;
-  font-size: clamp(5rem, 19.2vw, 18rem);
-  line-height: 0.72;
-  letter-spacing: -0.075em;
-  text-transform: uppercase;
-  color: rgba(243, 239, 230, 0.07);
-  transform: translateY(0.14em);
 }
 
 /* ---------- Reels rail ---------- */

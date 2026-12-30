@@ -163,11 +163,11 @@ export function ContactSection() {
       <div className="container-x">
         <Reveal className="max-w-[70rem]">
           <h2 id="contact-heading" className="section-title">
-            Let&apos;s put your brand in front of the <span className="text-signal">right people.</span>
+            Enough talk. Send us your <span className="text-signal">next brief.</span>
           </h2>
-          <p className="mt-5 max-w-[42rem] text-pretty text-[1.02rem] leading-relaxed text-ink/65 md:text-[1.1rem]">
-            Tell us about the campaign and we&apos;ll come back with a creator shortlist and a
-            plan. Or skip the form and contact us directly.
+          <p className="mt-5 max-w-[44rem] text-pretty text-[1.02rem] leading-relaxed text-ink/65 md:text-[1.1rem]">
+            Let us show you how we work. Tell us about the campaign and we&apos;ll come back with a
+            creator shortlist and a plan. Or skip the form and contact us directly.
           </p>
         </Reveal>
 
@@ -223,11 +223,18 @@ export function ContactSection() {
               </div>
 
               <div className="hidden border-t border-ink/15 pt-6 lg:block">
-                <p className="label-sm text-ink/65">Conbray · India</p>
-                <p className="mt-2 max-w-[22rem] text-[0.9rem] leading-relaxed text-ink/65">
-                  Creator-led growth across fitness, beauty, lifestyle, D2C, finance and consumer
-                  tech.
-                </p>
+                <p className="label-sm text-ink/65">Conbray campaign desk</p>
+                <div className="mt-3 flex max-w-[22rem] flex-col gap-2">
+                  <p className="w-fit rounded-2xl rounded-bl-sm bg-ink px-3.5 py-2 text-[0.86rem] font-semibold text-paper">
+                    Need creators for a launch.
+                  </p>
+                  <p className="w-fit self-end rounded-2xl rounded-br-sm bg-signal px-3.5 py-2 text-[0.86rem] font-semibold text-ink">
+                    Vetted shortlist. We run the rest.
+                  </p>
+                  <p className="w-fit rounded-2xl rounded-bl-sm bg-ink px-3.5 py-2 text-[0.86rem] font-semibold text-paper">
+                    Send it.
+                  </p>
+                </div>
               </div>
             </div>
           </Reveal>

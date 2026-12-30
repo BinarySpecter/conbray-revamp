@@ -43,9 +43,10 @@ export function Services() {
           <h2 id="services-heading" className="section-title">
             Four ways in. <span className="text-signal">No hand-offs.</span>
           </h2>
-          <p className="mt-5 max-w-[38rem] text-pretty text-[1.02rem] leading-relaxed text-ink/65 md:text-[1.1rem]">
-            Whatever the brief looks like on day one, it moves through the same hands the whole
-            way through.
+          <p className="mt-5 max-w-[42rem] text-pretty text-[1.02rem] leading-relaxed text-ink/65 md:text-[1.1rem]">
+            Influencer campaigns, creator programmes and live commerce, run end to end by the same
+            hands. Whatever the brief looks like on day one, it moves through the same team the
+            whole way through.
           </p>
         </Reveal>
 
